@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { Header } from "../components/layout/Header";
 import { MobileDrawer } from "../components/layout/MobileDrawer";
+import { ReaderToolbar } from "../components/layout/ReaderToolbar";
 import { PassageSelector } from "../components/reader/PassageSelector";
 import { TranslationSelector } from "../components/reader/TranslationSelector";
 import { ParallelReader } from "../components/reader/ParallelReader";
@@ -127,6 +128,26 @@ describe("Responsive UI Architecture", () => {
     const sigaoOption = screen.getByRole("option", { name: "Sigao Chinese" });
     fireEvent.click(sigaoOption);
     expect(onChange).toHaveBeenCalledWith("sigao");
+  });
+
+  it("shows the swap readers action only in parallel mode", () => {
+    const onSwap = vi.fn();
+    const props = {
+      sync: false,
+      parallel: true,
+      showHeadings: true,
+      onSwap,
+      onSync: vi.fn(),
+      onParallel: vi.fn(),
+      onHeadings: vi.fn()
+    };
+
+    const { rerender } = render(<ReaderToolbar {...props} />);
+    fireEvent.click(screen.getByRole("button", { name: "Swap readers" }));
+    expect(onSwap).toHaveBeenCalledTimes(1);
+
+    rerender(<ReaderToolbar {...props} parallel={false} />);
+    expect(screen.queryByRole("button", { name: "Swap readers" })).toBeNull();
   });
 
   it("routes each parallel panel close button to its own callback", () => {

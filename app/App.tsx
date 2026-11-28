@@ -213,6 +213,13 @@ export default function App() {
             sync={reader.sync === "verse"}
             parallel={reader.parallel}
             showHeadings={reader.showHeadings}
+            onSwap={() =>
+              setReader((state) => ({
+                ...state,
+                left: state.right,
+                right: state.left
+              }))
+            }
             onSync={() =>
               setReader((state) => ({
                 ...state,
