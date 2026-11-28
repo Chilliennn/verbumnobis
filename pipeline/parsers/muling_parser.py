@@ -40,6 +40,22 @@ class MulingParser:
 
         verses = []
         pending_heading = None
+        last_verse = None
+
+        def extract_annotation_id(marker) -> str | None:
+            href = marker.get("href", "")
+            found = re.search(r"#([^'\")\s]+)", href)
+            return found.group(1) if found else None
+
+        def collect_footnotes(tag) -> list[str]:
+            notes = []
+            for marker in tag.find_all("a", class_="annotation"):
+                target = extract_annotation_id(marker)
+                note = annotations.get(target) if target else None
+                if note:
+                    notes.append(note)
+                marker.decompose()
+            return notes
 
         for element in content.children:
             if not element.name:
@@ -50,29 +66,43 @@ class MulingParser:
                 if heading:
                     pending_heading = heading
             elif element.name == "p":
-                for span in element.find_all("span", attrs={"value": True}):
-                    try:
-                        verse_number = int(span["value"])
-                    except (ValueError, KeyError):
+                for child in list(element.children):
+                    if not getattr(child, "name", None):
                         continue
 
-                    footnotes = []
-                    for marker in span.find_all("a", class_="annotation"):
-                        target = marker.get("href", "").rsplit("#", 1)[-1]
-                        note = annotations.get(target)
-                        if note:
-                            footnotes.append(note)
-                        marker.decompose()
+                    # Handle sibling annotation markers placed right after </span>
+                    if child.name == "a" and "annotation" in (child.get("class") or []):
+                        if last_verse is not None:
+                            target = extract_annotation_id(child)
+                            note = annotations.get(target) if target else None
+                            if note:
+                                last_verse["footnotes"].append(note)
+                        child.decompose()
+                        continue
 
-                    verse_text = re.sub(r"\s+", " ", span.get_text(strip=True))
-                    if verse_text:
-                        verses.append({
-                            "verse": verse_number,
-                            "heading": pending_heading,
-                            "text": verse_text,
-                            "footnotes": footnotes,
-                        })
-                        pending_heading = None
+                    spans = (
+                        [child]
+                        if child.name == "span" and child.has_attr("value")
+                        else child.find_all("span", attrs={"value": True})
+                    )
+                    for span in spans:
+                        try:
+                            verse_number = int(span["value"])
+                        except (ValueError, KeyError):
+                            continue
+
+                        footnotes = collect_footnotes(span)
+                        verse_text = re.sub(r"\s+", " ", span.get_text(strip=True))
+                        if verse_text:
+                            verse_entry = {
+                                "verse": verse_number,
+                                "heading": pending_heading,
+                                "text": verse_text,
+                                "footnotes": footnotes,
+                            }
+                            verses.append(verse_entry)
+                            last_verse = verse_entry
+                            pending_heading = None
 
         unique_verses = []
         seen = set()

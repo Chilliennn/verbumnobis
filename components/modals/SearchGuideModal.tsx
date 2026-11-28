@@ -49,7 +49,7 @@ export function SearchGuideModal({ isOpen, onClose }: SearchGuideModalProps) {
             <p>&bull; Chinese (牧灵): <code>muling</code>, <code>牧灵圣经</code></p>
             <p>&bull; Japanese (新共同訳): <code>jap</code>, <code>jpn</code>, <code>ja</code>, <code>shinkyo</code>, <code>japanese</code>, <code>新共同訳</code></p>
             <p>&bull; Latin (Vulgate): <code>lat</code>, <code>la</code>, <code>vulgate</code>, <code>latin</code></p>
-            <p>&bull; Original (Greek/Hebrew/Aramaic): <code>orig</code>, <code>original</code>, <code>grk</code>, <code>heb</code></p>
+            <p>&bull; Original (Greek/Hebrew/Aramaic): <code>ori</code>, <code>orig</code>, <code>original</code>, <code>grk</code>, <code>heb</code></p>
           </div>
         </div>
       </div>

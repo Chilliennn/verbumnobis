@@ -24,7 +24,7 @@ export function Verse({ verse, onFootnote }: VerseProps) {
         {verse.footnotes.length > 0 && (
           <button
             className="footnote-button"
-            onClick={() => onFootnote?.(verse.footnotes[0])}
+            onClick={() => onFootnote?.(verse.footnotes.join("\n\n"))}
             aria-label={`Footnote for verse ${verse.verse}`}
           >
             *

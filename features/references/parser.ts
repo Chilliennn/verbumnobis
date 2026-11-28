@@ -152,7 +152,7 @@ export function resolveTranslationId(token: string): string | undefined {
   if (["vulgate", "la", "lat", "latin"].includes(lower)) {
     return "vulgate";
   }
-  if (["original", "orig", "grk", "greek", "el", "heb", "hebrew", "he"].includes(lower)) {
+  if (["original", "orig", "ori" ,"grk", "greek", "el", "heb", "hebrew", "he"].includes(lower)) {
     return "original";
   }
   return undefined;

@@ -501,6 +501,135 @@ export default defineConfig({
             response.end();
           });
         });
+
+        for (const [route, langCode] of [
+          ["/verbumnobis/__freedictionary_grc", "grc"],
+          ["/verbumnobis/__freedictionary_he", "he"],
+          ["/verbumnobis/__freedictionary_arc", "arc"]
+        ] as const) {
+          server.middlewares.use(route, (request, response) => {
+            const url = new URL(request.url ?? "", "http://localhost");
+            const word = url.searchParams.get("word") ?? "";
+            if (!word) {
+              response.statusCode = 400;
+              response.end(JSON.stringify({ error: "Missing word" }));
+              return;
+            }
+
+            const proxyReq = https.get(
+              `https://freedictionaryapi.com/api/v1/entries/${langCode}/${encodeURIComponent(word)}`,
+              {
+                family: 4,
+                headers: {
+                  "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)"
+                }
+              },
+              (proxyRes) => {
+                response.statusCode = proxyRes.statusCode ?? 200;
+                response.setHeader("Content-Type", "application/json");
+                response.setHeader("Access-Control-Allow-Origin", "*");
+                proxyRes.pipe(response);
+              }
+            );
+
+            proxyReq.on("error", (err) => {
+              console.error(`[OriginalLookup] FreeDictionary ${langCode} proxy error:`, err);
+              response.statusCode = 502;
+              response.setHeader("Content-Type", "application/json");
+              response.end(JSON.stringify({ error: String(err) }));
+            });
+          });
+        }
+
+        server.middlewares.use("/verbumnobis/__sefaria", (request, response) => {
+          const url = new URL(request.url ?? "", "http://localhost");
+          const word = url.searchParams.get("word") ?? "";
+          if (!word) {
+            response.statusCode = 400;
+            response.end(JSON.stringify({ error: "Missing word" }));
+            return;
+          }
+
+          const proxyReq = https.get(
+            `https://www.sefaria.org/api/words/${encodeURIComponent(word)}?always_consonants=1`,
+            {
+              family: 4,
+              headers: {
+                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)"
+              }
+            },
+            (proxyRes) => {
+              response.statusCode = proxyRes.statusCode ?? 200;
+              response.setHeader("Content-Type", "application/json");
+              response.setHeader("Access-Control-Allow-Origin", "*");
+              proxyRes.pipe(response);
+            }
+          );
+
+          proxyReq.on("error", (err) => {
+            console.error("[OriginalLookup] Sefaria proxy error:", err);
+            response.statusCode = 502;
+            response.setHeader("Content-Type", "application/json");
+            response.end(JSON.stringify({ error: String(err) }));
+          });
+        });
+
+        for (const [route, langCode] of [
+          ["/verbumnobis/__tatoeba_grc", "grc"],
+          ["/verbumnobis/__tatoeba_heb", "heb"]
+        ] as const) {
+          server.middlewares.use(route, (request, response) => {
+            const requestUrl = new URL(request.url ?? "", "http://localhost");
+            const word = requestUrl.searchParams.get("word") ?? "";
+            if (!word) {
+              response.statusCode = 400;
+              response.end(JSON.stringify({ error: "Missing word" }));
+              return;
+            }
+
+            const target = new URL("https://api.tatoeba.org/v1/sentences");
+            target.searchParams.set("lang", langCode);
+            target.searchParams.set("q", word);
+            target.searchParams.set("trans:lang", "eng");
+            target.searchParams.set("showtrans:lang", "eng");
+            target.searchParams.set("sort", "relevance");
+            target.searchParams.set("limit", "3");
+
+            const proxyReq = https.get(target, { family: 4, headers: { "User-Agent": "VerbumNobis/0.1" } }, (proxyRes) => {
+              response.statusCode = proxyRes.statusCode ?? 200;
+              response.setHeader("Content-Type", "application/json");
+              response.setHeader("Access-Control-Allow-Origin", "*");
+              proxyRes.pipe(response);
+            });
+            proxyReq.on("error", (error) => {
+              console.error(`[OriginalLookup] Tatoeba ${langCode} proxy error:`, error);
+              response.statusCode = 502;
+              response.end(JSON.stringify({ error: String(error) }));
+            });
+          });
+        }
+
+        server.middlewares.use("/verbumnobis/__original-debug", (request, response, next) => {
+          if (request.method !== "POST") {
+            next();
+            return;
+          }
+
+          let body = "";
+          request.on("data", (chunk) => {
+            body += chunk;
+          });
+          request.on("end", () => {
+            try {
+              const event = JSON.parse(body) as { message?: string; details?: unknown; timestamp?: string };
+              console.log(`[OriginalLookup ${event.timestamp ?? ""}] ${event.message ?? "event"}`, event.details ?? "");
+            } catch {
+              console.log("[OriginalLookup] Received malformed debug event", body);
+            }
+            response.statusCode = 204;
+            response.end();
+          });
+        });
       }
     }
   ],
