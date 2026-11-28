@@ -13,10 +13,12 @@ import { JapaneseLookupPopover } from "./JapaneseLookupPopover";
 import { LatinLookupPopover } from "./LatinLookupPopover";
 import { EnglishLookupPopover } from "./EnglishLookupPopover";
 import { ChineseLookupPopover } from "./ChineseLookupPopover";
+import { OriginalLookupPopover } from "./OriginalLookupPopover";
 import { japaneseDebug } from "../../features/japanese/debug";
 import { latinDebug } from "../../features/latin/debug";
 import { englishDebug } from "../../features/english/debug";
 import { chineseDebug } from "../../features/chinese/debug";
+import { originalDebug } from "../../features/original/debug";
 
 interface BiblePanelProps {
   panel: PanelState;
@@ -56,13 +58,15 @@ export function BiblePanel({
   const isLatin = translation?.language === "la";
   const isEnglish = translation?.language === "en";
   const isChinese = translation?.language === "zh-Hans" || translation?.language === "zh";
+  const isOriginal = translation?.id === "original";
 
   useEffect(() => {
     japaneseDebug("BiblePanel gate evaluated", { isJapanese, translation: translation?.id });
     latinDebug("BiblePanel gate evaluated", { isLatin, translation: translation?.id });
     englishDebug("BiblePanel gate evaluated", { isEnglish, translation: translation?.id });
     chineseDebug("BiblePanel gate evaluated", { isChinese, translation: translation?.id });
-    if (!isJapanese && !isLatin && !isEnglish && !isChinese) {
+    originalDebug("BiblePanel gate evaluated", { isOriginal, translation: translation?.id });
+    if (!isJapanese && !isLatin && !isEnglish && !isChinese && !isOriginal) {
       setSelectedText(null);
       return;
     }
@@ -107,6 +111,13 @@ export function BiblePanel({
             commonAncestor: range?.commonAncestorContainer.nodeName ?? null
           });
         }
+        if (isOriginal) {
+          originalDebug("Mouse up event", {
+            text,
+            insideReader: Boolean(range && reader.contains(range.commonAncestorContainer)),
+            commonAncestor: range?.commonAncestorContainer.nodeName ?? null
+          });
+        }
         if (!text || !range || !reader.contains(range.commonAncestorContainer)) {
           if (isJapanese) {
             japaneseDebug("Selection ignored", { reason: "empty or outside Japanese reader" });
@@ -119,6 +130,9 @@ export function BiblePanel({
           }
           if (isChinese) {
             chineseDebug("Selection ignored", { reason: "empty or outside Chinese reader" });
+          }
+          if (isOriginal) {
+            originalDebug("Selection ignored", { reason: "empty or outside Original reader" });
           }
           return;
         }
@@ -135,13 +149,16 @@ export function BiblePanel({
         if (isChinese) {
           chineseDebug("Selection accepted", { text, top: rect.bottom, left: rect.left });
         }
+        if (isOriginal) {
+          originalDebug("Selection accepted", { text, top: rect.bottom, left: rect.left });
+        }
         setSelectedText({ text, top: rect.bottom, left: rect.left });
       }, 0);
     }
 
     document.addEventListener("mouseup", handleMouseUp);
     return () => document.removeEventListener("mouseup", handleMouseUp);
-  }, [isJapanese, isLatin, isEnglish, isChinese]);
+  }, [isJapanese, isLatin, isEnglish, isChinese, isOriginal]);
 
   useEffect(() => {
     let cancelled = false;
@@ -310,6 +327,16 @@ export function BiblePanel({
       )}
       {isChinese && selectedText && (
         <ChineseLookupPopover
+          text={selectedText.text}
+          anchor={selectedText}
+          onClose={() => {
+            setSelectedText(null);
+            window.getSelection()?.removeAllRanges();
+          }}
+        />
+      )}
+      {isOriginal && selectedText && (
+        <OriginalLookupPopover
           text={selectedText.text}
           anchor={selectedText}
           onClose={() => {

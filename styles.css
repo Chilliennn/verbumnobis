@@ -948,6 +948,17 @@ button {
   background: var(--white);
 }
 
+.verse-rtl {
+  direction: rtl;
+  text-align: right;
+  line-height: 2;
+}
+
+.verse-rtl .verse-number {
+  margin-right: 0;
+  margin-left: 6px;
+}
+
 .verse-highlight {
   background: rgba(153, 27, 27, 0.08);
   border-radius: 4px;
@@ -1165,7 +1176,8 @@ button {
 .japanese-lookup,
 .latin-lookup,
 .english-lookup,
-.chinese-lookup {
+.chinese-lookup,
+.original-lookup {
   position: fixed;
   z-index: 210;
   width: min(360px, calc(100vw - 24px));
@@ -1185,7 +1197,8 @@ button {
   .japanese-lookup,
   .latin-lookup,
   .english-lookup,
-  .chinese-lookup {
+  .chinese-lookup,
+  .original-lookup {
     top: 12px !important;
     bottom: 12px;
     max-height: none;
@@ -1195,7 +1208,8 @@ button {
 .japanese-lookup-content,
 .latin-lookup-content,
 .english-lookup-content,
-.chinese-lookup-content {
+.chinese-lookup-content,
+.original-lookup-content {
   overflow-y: auto;
   overscroll-behavior: contain;
   scroll-padding-bottom: 28px;
@@ -1207,7 +1221,8 @@ button {
 .japanese-lookup-close,
 .latin-lookup-close,
 .english-lookup-close,
-.chinese-lookup-close {
+.chinese-lookup-close,
+.original-lookup-close {
   position: absolute;
   top: 4px;
   right: 4px;
@@ -1230,7 +1245,8 @@ button {
 .japanese-lookup-close:hover,
 .latin-lookup-close:hover,
 .english-lookup-close:hover,
-.chinese-lookup-close:hover {
+.chinese-lookup-close:hover,
+.original-lookup-close:hover {
   color: var(--brand-800);
   background: var(--brand-50);
 }
@@ -1238,14 +1254,16 @@ button {
 :root[data-theme="dark"] .japanese-lookup-close,
 :root[data-theme="dark"] .latin-lookup-close,
 :root[data-theme="dark"] .english-lookup-close,
-:root[data-theme="dark"] .chinese-lookup-close {
+:root[data-theme="dark"] .chinese-lookup-close,
+:root[data-theme="dark"] .original-lookup-close {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
 :root[data-theme="dark"] .japanese-lookup-close:hover,
 :root[data-theme="dark"] .latin-lookup-close:hover,
 :root[data-theme="dark"] .english-lookup-close:hover,
-:root[data-theme="dark"] .chinese-lookup-close:hover {
+:root[data-theme="dark"] .chinese-lookup-close:hover,
+:root[data-theme="dark"] .original-lookup-close:hover {
   color: #fff;
   background: var(--stone-100);
 }
@@ -1253,7 +1271,8 @@ button {
 .japanese-lookup-selection,
 .latin-lookup-selection,
 .english-lookup-selection,
-.chinese-lookup-selection {
+.chinese-lookup-selection,
+.original-lookup-selection {
   padding-right: 28px;
   font-size: 20px;
   font-weight: 700;
@@ -1269,7 +1288,8 @@ button {
 .japanese-word,
 .latin-word,
 .english-word,
-.chinese-word {
+.chinese-word,
+.original-word {
   padding: 11px 0;
   border-top: 1px solid var(--stone-200);
   font-size: 14px;
@@ -1279,7 +1299,8 @@ button {
 .japanese-word-heading,
 .latin-word-heading,
 .english-word-heading,
-.chinese-word-heading {
+.chinese-word-heading,
+.original-word-heading {
   display: flex;
   justify-content: space-between;
   gap: 12px;
@@ -1301,14 +1322,19 @@ button {
 .chinese-word-heading span,
 .chinese-word-reading,
 .chinese-lookup-status,
-.chinese-lookup-attribution {
+.chinese-lookup-attribution,
+.original-word-heading span,
+.original-word-reading,
+.original-lookup-status,
+.original-lookup-attribution {
   color: var(--stone-500);
 }
 
 .japanese-word-reading,
 .latin-word-reading,
 .english-word-reading,
-.chinese-word-reading {
+.chinese-word-reading,
+.original-word-reading {
   margin: 2px 0 5px;
   font-size: 12px;
 }
@@ -1316,7 +1342,8 @@ button {
 .japanese-example-toggle,
 .latin-example-toggle,
 .english-example-toggle,
-.chinese-example-toggle {
+.chinese-example-toggle,
+.original-example-toggle {
   margin-top: 7px;
   padding: 0;
   border: 0;
@@ -1330,7 +1357,8 @@ button {
 .japanese-examples,
 .latin-examples,
 .english-examples,
-.chinese-examples {
+.chinese-examples,
+.original-examples {
   margin-top: 7px;
   padding-left: 10px;
   border-left: 2px solid var(--brand-100);
@@ -1340,21 +1368,24 @@ button {
 .japanese-examples p,
 .latin-examples p,
 .english-examples p,
-.chinese-examples p {
+.chinese-examples p,
+.original-examples p {
   margin: 6px 0;
 }
 
 .japanese-examples span,
 .latin-examples span,
 .english-examples span,
-.chinese-examples span {
+.chinese-examples span,
+.original-examples span {
   font-family: Georgia, Cambria, "Times New Roman", serif;
 }
 
 .japanese-lookup-attribution,
 .latin-lookup-attribution,
 .english-lookup-attribution,
-.chinese-lookup-attribution {
+.chinese-lookup-attribution,
+.original-lookup-attribution {
   display: block;
   margin-top: 12px;
   font-size: 10px;
@@ -1362,24 +1393,44 @@ button {
 
 .latin-definition-list,
 .english-definition-list,
-.chinese-definition-list {
+.chinese-definition-list,
+.original-definition-list {
   margin: 4px 0 6px;
   padding-left: 18px;
 }
 
 .latin-definition-list li,
 .english-definition-list li,
-.chinese-definition-list li {
+.chinese-definition-list li,
+.original-definition-list li {
   margin-bottom: 2px;
 }
 
 .latin-word-pronunciation,
 .english-word-pronunciation,
-.chinese-word-pinyin {
+.chinese-word-pinyin,
+.original-word-pronunciation {
   color: var(--stone-500);
   font-size: 13px;
   font-style: italic;
   font-weight: normal;
+}
+
+.original-word-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.original-word-lang,
+.original-word-strong {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--stone-100);
+  color: var(--stone-600);
 }
 
 .latin-word-lemma,
@@ -2388,6 +2439,8 @@ button {
 
 .modal-tabs {
   display: flex;
+  flex: 0 0 auto;
+  min-width: 0;
   border-bottom: 1px solid var(--stone-200);
   padding: 0 16px;
   overflow-x: auto;
@@ -2405,6 +2458,7 @@ button {
   font-size: 13px;
   cursor: pointer;
   white-space: nowrap;
+  flex: 0 0 auto;
 }
 
 .tab-btn.active {
@@ -3629,4 +3683,3 @@ button {
     width: 100%;
   }
 }
-

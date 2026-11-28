@@ -137,8 +137,11 @@ export function resolveBookCode(input: string): string | null {
 
 export function resolveTranslationId(token: string): string | undefined {
   const lower = token.toLowerCase().trim();
-  if (["sigao", "zh", "chi", "chinese", "思高"].includes(lower)) {
+  if (["sigao", "思高"].includes(lower)) {
     return "sigao";
+  }
+  if (["muling", "牧灵圣经"].includes(lower)) {
+    return "muling";
   }
   if (["catholic", "catholic_org", "en", "eng", "english"].includes(lower)) {
     return "catholic_org";
@@ -148,6 +151,9 @@ export function resolveTranslationId(token: string): string | undefined {
   }
   if (["vulgate", "la", "lat", "latin"].includes(lower)) {
     return "vulgate";
+  }
+  if (["original", "orig", "ori" ,"grk", "greek", "el", "heb", "hebrew", "he"].includes(lower)) {
+    return "original";
   }
   return undefined;
 }
@@ -379,4 +385,3 @@ export function extractScriptureCitation(citation: string): ExtractedScripture |
     suffixText: suffixText || undefined
   };
 }
-

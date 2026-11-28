@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { Header } from "../components/layout/Header";
 import { MobileDrawer } from "../components/layout/MobileDrawer";
+import { ReaderToolbar } from "../components/layout/ReaderToolbar";
 import { PassageSelector } from "../components/reader/PassageSelector";
 import { TranslationSelector } from "../components/reader/TranslationSelector";
 import { ParallelReader } from "../components/reader/ParallelReader";
@@ -129,7 +130,29 @@ describe("Responsive UI Architecture", () => {
     expect(onChange).toHaveBeenCalledWith("sigao");
   });
 
-  it("renders both panels when parallel mode is active", () => {
+  it("shows the swap readers action only in parallel mode", () => {
+    const onSwap = vi.fn();
+    const props = {
+      sync: false,
+      parallel: true,
+      showHeadings: true,
+      onSwap,
+      onSync: vi.fn(),
+      onParallel: vi.fn(),
+      onHeadings: vi.fn()
+    };
+
+    const { rerender } = render(<ReaderToolbar {...props} />);
+    fireEvent.click(screen.getByRole("button", { name: "Swap readers" }));
+    expect(onSwap).toHaveBeenCalledTimes(1);
+
+    rerender(<ReaderToolbar {...props} parallel={false} />);
+    expect(screen.queryByRole("button", { name: "Swap readers" })).toBeNull();
+  });
+
+  it("routes each parallel panel close button to its own callback", () => {
+    const onCloseLeft = vi.fn();
+    const onCloseRight = vi.fn();
     const { container } = render(
       <ParallelReader
         left={{ translationId: "catholic_org", bookCode: "GEN", chapter: 1 }}
@@ -142,12 +165,21 @@ describe("Responsive UI Architecture", () => {
         onLeftChange={vi.fn()}
         onRightChange={vi.fn()}
         onSyncVerse={vi.fn()}
-        onClose={vi.fn()}
+        onCloseLeft={onCloseLeft}
+        onCloseRight={onCloseRight}
       />
     );
 
     const panels = container.querySelectorAll(".bible-panel");
     expect(panels.length).toBe(2);
+    const closeButtons = screen.getAllByRole("button", { name: /close panel/i });
+
+    fireEvent.click(closeButtons[0]);
+    expect(onCloseLeft).toHaveBeenCalledTimes(1);
+    expect(onCloseRight).not.toHaveBeenCalled();
+
+    fireEvent.click(closeButtons[1]);
+    expect(onCloseRight).toHaveBeenCalledTimes(1);
   });
 
   it("renders HubModal with all legal, takedown, and sponsorship tabs", () => {

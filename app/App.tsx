@@ -61,7 +61,7 @@ export default function App() {
 
   function getAvailableBooks(translationId: string): Book[] {
     const availableCodes = availability[translationId];
-    if (!availableCodes || availableCodes.length === 0) {
+    if (!availableCodes) {
       return books;
     }
     const availableSet = new Set(availableCodes);
@@ -213,6 +213,13 @@ export default function App() {
             sync={reader.sync === "verse"}
             parallel={reader.parallel}
             showHeadings={reader.showHeadings}
+            onSwap={() =>
+              setReader((state) => ({
+                ...state,
+                left: state.right,
+                right: state.left
+              }))
+            }
             onSync={() =>
               setReader((state) => ({
                 ...state,
@@ -268,7 +275,15 @@ export default function App() {
 
               scrollContainer.scrollBy({ top: offset, behavior: "smooth" });
             }}
-            onClose={() =>
+            onCloseLeft={() =>
+              setReader((state) => ({
+                ...state,
+                left: state.right,
+                right: state.left,
+                parallel: false
+              }))
+            }
+            onCloseRight={() =>
               setReader((state) => ({
                 ...state,
                 parallel: false

@@ -19,7 +19,8 @@ interface ParallelReaderProps {
   onLeftChange: (panel: PanelState) => void;
   onRightChange: (panel: PanelState) => void;
   onSyncVerse: (verse: number, passageIndex: number) => void;
-  onClose: () => void;
+  onCloseLeft: () => void;
+  onCloseRight: () => void;
 }
 
 export function ParallelReader({
@@ -36,7 +37,8 @@ export function ParallelReader({
   onLeftChange,
   onRightChange,
   onSyncVerse,
-  onClose
+  onCloseLeft,
+  onCloseRight
 }: ParallelReaderProps) {
   return (
     <div className={`reader-grid ${parallel ? "parallel-mode" : "single-panel"}`}>
@@ -50,7 +52,7 @@ export function ParallelReader({
         searchQuery={searchQuery}
         onChange={onLeftChange}
         onVerseVisible={parallel ? onSyncVerse : undefined}
-        onClose={parallel ? onClose : undefined}
+        onClose={parallel ? onCloseLeft : undefined}
       />
 
       {parallel && (
@@ -63,7 +65,7 @@ export function ParallelReader({
           parallel={parallel}
           searchQuery={searchQuery}
           onChange={onRightChange}
-          onClose={onClose}
+          onClose={onCloseRight}
         />
       )}
     </div>

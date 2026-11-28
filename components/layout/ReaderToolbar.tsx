@@ -2,6 +2,7 @@ interface ReaderToolbarProps {
   sync: boolean;
   parallel: boolean;
   showHeadings: boolean;
+  onSwap: () => void;
   onSync: () => void;
   onParallel: () => void;
   onHeadings: () => void;
@@ -12,6 +13,7 @@ export function ReaderToolbar({
   sync,
   parallel,
   showHeadings,
+  onSwap,
   onSync,
   onParallel,
   onHeadings,
@@ -58,6 +60,20 @@ export function ReaderToolbar({
           <span className="dot" />
           Parallel
         </button>
+        {parallel && (
+          <button
+            className="toolbar-button"
+            onClick={onSwap}
+            type="button"
+            title="Swap readers"
+            aria-label="Swap readers"
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M7 7h14m0 0-4-4m4 4-4 4M17 17H3m0 0 4 4m-4-4 4-4" />
+            </svg>
+            <span>Swap</span>
+          </button>
+        )}
       </div>
     </div>
   );

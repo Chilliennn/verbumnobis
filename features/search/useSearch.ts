@@ -92,7 +92,7 @@ export function useSearch(
 
   function getAvailableBooks(translationId: string): Book[] {
     const availableCodes = availability[translationId];
-    if (!availableCodes || availableCodes.length === 0) {
+    if (!availableCodes) {
       return books;
     }
     const availableSet = new Set(availableCodes);
@@ -171,7 +171,7 @@ export function useSearch(
       setReader((state) => ({
         ...state,
         search: trimmed,
-        parallel: rightTranslationId ? true : state.parallel,
+        parallel: rightTranslationId ? true : explicitTranslationId ? false : state.parallel,
         left: {
           ...passages[0],
           translationId: explicitTranslationId ?? state.left.translationId,
@@ -225,7 +225,11 @@ export function useSearch(
         return {
           ...state,
           search: trimmed,
-          parallel: referenceResult.rightTranslationId ? true : state.parallel,
+          parallel: referenceResult.rightTranslationId
+            ? true
+            : referenceResult.translationId
+              ? false
+              : state.parallel,
           left: nextLeft,
           right: nextRight
         };

@@ -11,10 +11,10 @@ describe("staticRepository", () => {
   });
 
   describe("getTranslations", () => {
-    it("returns all 4 translations", async () => {
+    it("returns all 6 translations", async () => {
       const translations = await bibleRepository.getTranslations();
-      expect(translations).toHaveLength(4);
-      expect(translations.map(t => t.id)).toEqual(["catholic_org", "sigao", "shinkyo", "vulgate"]);
+      expect(translations).toHaveLength(6);
+      expect(translations.map(t => t.id)).toEqual(["catholic_org", "sigao", "muling", "shinkyo", "vulgate", "original"]);
     });
 
     it("returns correct translation properties", async () => {
@@ -39,6 +39,17 @@ describe("staticRepository", () => {
         direction: "ltr",
         hasHeadings: true,
         hasFootnotes: false
+      });
+
+      const muling = translations.find(t => t.id === "muling");
+      expect(muling).toEqual({
+        id: "muling",
+        name: "牧灵圣经",
+        language: "zh-Hans",
+        languageName: "简体中文",
+        direction: "ltr",
+        hasHeadings: true,
+        hasFootnotes: true
       });
     });
   });
@@ -128,6 +139,9 @@ describe("staticRepository", () => {
 
       await bibleRepository.getChapter("sigao", "JHN", 3);
       expect(mockFetch).toHaveBeenCalledWith("/data/translations/sigao/JHN/3.json");
+
+      await bibleRepository.getChapter("muling", "REV", 22);
+      expect(mockFetch).toHaveBeenCalledWith("/data/translations/muling/REV/22.json");
 
       await bibleRepository.getChapter("vulgate", "GEN", 1);
       expect(mockFetch).toHaveBeenCalledWith("/data/translations/vulgate/GEN/1.json");
