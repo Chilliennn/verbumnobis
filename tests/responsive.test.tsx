@@ -129,7 +129,9 @@ describe("Responsive UI Architecture", () => {
     expect(onChange).toHaveBeenCalledWith("sigao");
   });
 
-  it("renders both panels when parallel mode is active", () => {
+  it("routes each parallel panel close button to its own callback", () => {
+    const onCloseLeft = vi.fn();
+    const onCloseRight = vi.fn();
     const { container } = render(
       <ParallelReader
         left={{ translationId: "catholic_org", bookCode: "GEN", chapter: 1 }}
@@ -142,12 +144,21 @@ describe("Responsive UI Architecture", () => {
         onLeftChange={vi.fn()}
         onRightChange={vi.fn()}
         onSyncVerse={vi.fn()}
-        onClose={vi.fn()}
+        onCloseLeft={onCloseLeft}
+        onCloseRight={onCloseRight}
       />
     );
 
     const panels = container.querySelectorAll(".bible-panel");
     expect(panels.length).toBe(2);
+    const closeButtons = screen.getAllByRole("button", { name: /close panel/i });
+
+    fireEvent.click(closeButtons[0]);
+    expect(onCloseLeft).toHaveBeenCalledTimes(1);
+    expect(onCloseRight).not.toHaveBeenCalled();
+
+    fireEvent.click(closeButtons[1]);
+    expect(onCloseRight).toHaveBeenCalledTimes(1);
   });
 
   it("renders HubModal with all legal, takedown, and sponsorship tabs", () => {

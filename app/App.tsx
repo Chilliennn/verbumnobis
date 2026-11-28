@@ -268,7 +268,15 @@ export default function App() {
 
               scrollContainer.scrollBy({ top: offset, behavior: "smooth" });
             }}
-            onClose={() =>
+            onCloseLeft={() =>
+              setReader((state) => ({
+                ...state,
+                left: state.right,
+                right: state.left,
+                parallel: false
+              }))
+            }
+            onCloseRight={() =>
               setReader((state) => ({
                 ...state,
                 parallel: false

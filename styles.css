@@ -2388,6 +2388,8 @@ button {
 
 .modal-tabs {
   display: flex;
+  flex: 0 0 auto;
+  min-width: 0;
   border-bottom: 1px solid var(--stone-200);
   padding: 0 16px;
   overflow-x: auto;
@@ -2405,6 +2407,7 @@ button {
   font-size: 13px;
   cursor: pointer;
   white-space: nowrap;
+  flex: 0 0 auto;
 }
 
 .tab-btn.active {
@@ -3629,4 +3632,3 @@ button {
     width: 100%;
   }
 }
-
