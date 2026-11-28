@@ -40,13 +40,16 @@ export function SearchGuideModal({ isOpen, onClose }: SearchGuideModalProps) {
           <div className="guide-card">
             <strong>Manuscript Target Flags &amp; Dual-Panel Display</strong>
             <p>Open single translations or display two side-by-side using <code>/[language1] [language2]</code> (or <code>@[language]</code>):</p>
-            <p><code>John 3:16 /eng chi</code> &rarr; English (left) and Chinese (right)</p>
+            <p><code>John 3:16 /eng sigao</code> &rarr; English (left) and 思高圣经 (right)</p>
+            <p><code>John 3:16 @muling</code> &rarr; 牧灵圣经 only</p>
             <p><code>John 3:16 /lat jap</code> &rarr; Vulgate Latin (left) and Shinkyo Japanese (right)</p>
             <p><strong>Supported Language Modifiers:</strong></p>
             <p>&bull; English: <code>eng</code>, <code>en</code>, <code>catholic</code>, <code>catholic_org</code>, <code>english</code></p>
-            <p>&bull; Chinese (思高): <code>chi</code>, <code>zh</code>, <code>sigao</code>, <code>chinese</code>, <code>思高</code></p>
+            <p>&bull; Chinese (思高): <code>sigao</code>, <code>思高</code></p>
+            <p>&bull; Chinese (牧灵): <code>muling</code>, <code>牧灵圣经</code></p>
             <p>&bull; Japanese (新共同訳): <code>jap</code>, <code>jpn</code>, <code>ja</code>, <code>shinkyo</code>, <code>japanese</code>, <code>新共同訳</code></p>
             <p>&bull; Latin (Vulgate): <code>lat</code>, <code>la</code>, <code>vulgate</code>, <code>latin</code></p>
+            <p>&bull; Original (Greek/Hebrew/Aramaic): <code>orig</code>, <code>original</code>, <code>grk</code>, <code>heb</code></p>
           </div>
         </div>
       </div>

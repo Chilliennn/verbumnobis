@@ -61,7 +61,7 @@ export default function App() {
 
   function getAvailableBooks(translationId: string): Book[] {
     const availableCodes = availability[translationId];
-    if (!availableCodes || availableCodes.length === 0) {
+    if (!availableCodes) {
       return books;
     }
     const availableSet = new Set(availableCodes);

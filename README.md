@@ -33,6 +33,7 @@ A modern, responsive Catholic Bible reader built for parallel study across multi
 |------|-------------|----------|-------|-------|
 | `catholic_org` | **New Jerusalem Bible** | English | 73 (full Catholic canon) | Modern English, literary quality |
 | `sigao` | **思高圣经 (Studium Biblicum)** | Chinese (Simplified) | 73 | Standard Chinese Catholic translation |
+| `muling` | **牧灵圣经 (Muling Bible)** | Chinese (Simplified) | 73 | Separate translation from 万有真原 |
 | `shinkyo` | **新共同訳 (Shinkyōdōyaku)** | Japanese | 73 | Ecumenical Japanese translation |
 | `vulgate` | **Biblia Sacra Vulgata** | Latin | 73 | Public domain, Clementine edition |
 
@@ -121,7 +122,7 @@ verbumnobis/
 
 ## 🔧 Data Pipeline
 
-The Bible text data is **not committed** — it's generated from source texts via a reproducible Python pipeline.
+Raw and intermediate Bible source data is **not committed**. The reproducible Python pipeline generates the static chapter JSON files served from `public/data/translations/`.
 
 ### Running the Pipeline
 ```bash
@@ -135,6 +136,11 @@ python run_pipeline.py
 python run_vulgate.py
 python run_shinkyo.py
 python run_sigao.py
+```
+
+From the repository root, run the Muling scrape, parse, and export pipeline with:
+```bash
+python -m pipeline.run_muling --stage all
 ```
 
 ### Pipeline Stages
@@ -221,6 +227,7 @@ The MIT License **strictly applies only to the software application code**. It d
 - **Biblia Sacra Vulgata (Latin)**: Clementine Vulgate (1592 edition). Sourced via Sacred-Texts. Public Domain.
 - **New Jerusalem Bible (English)**: Text © 1985 by Darton, Longman & Todd Ltd and Doubleday, a division of Penguin Random House LLC. Displayed for comparative theological analysis and personal devotion.
 - **思高圣经 (Studium Biblicum Chinese)**: 中文译本版权归属于 **香港方济会思高圣经学会** (Studium Biblicum Franciscanum, Hong Kong, 1968). 供天主教教友、慕道班及学者研读比对之用。
+- **牧灵圣经 (Muling Chinese)**: Source text served by 万有真原; included with permission from the rights holder.
 - **新共同訳 (Shinkyōdōyaku Japanese)**: 日本語訳聖書 © **日本聖書協会** (Japan Bible Society), 1987, 1988. Ecumenical edition displayed for cross-language study.
 
 ### Linguistic & Lexical Resources
@@ -267,5 +274,3 @@ VerbumNobis was created out of personal passion to bridge Catholic translations 
 ---
 
 *Verbum Caro factum est et habitavit in nobis* — **And the Word became flesh and dwelt among us** (John 1:14)
-
-

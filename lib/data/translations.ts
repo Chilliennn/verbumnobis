@@ -20,6 +20,15 @@ export const translations: Translation[] = [
     hasFootnotes: false
   },
   {
+    id: "muling",
+    name: "牧灵圣经",
+    language: "zh-Hans",
+    languageName: "简体中文",
+    direction: "ltr",
+    hasHeadings: true,
+    hasFootnotes: true
+  },
+  {
     id: "shinkyo",
     name: "新共同訳",
     language: "ja",
@@ -33,6 +42,16 @@ export const translations: Translation[] = [
     name: "Biblia Sacra Vulgata",
     language: "la",
     languageName: "Latin",
+    direction: "ltr",
+    hasHeadings: false,
+    hasFootnotes: false,
+    copyright: "Public Domain"
+  },
+  {
+    id: "original",
+    name: "Original (Hebrew / Aramaic / Greek)",
+    language: "el",
+    languageName: "Original",
     direction: "ltr",
     hasHeadings: false,
     hasFootnotes: false,

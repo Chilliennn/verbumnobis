@@ -21,6 +21,15 @@ const mockTranslations: Translation[] = [
     hasFootnotes: false
   },
   {
+    id: "muling",
+    name: "牧灵圣经",
+    language: "zh-Hans",
+    languageName: "简体中文",
+    direction: "ltr",
+    hasHeadings: true,
+    hasFootnotes: true
+  },
+  {
     id: "vulgate",
     name: "Biblia Sacra Vulgata",
     language: "la",
@@ -37,6 +46,28 @@ const mockAvailability: Record<string, string[]> = {
 };
 
 describe("useSearch panel rendering logic", () => {
+  it("shows only the explicitly referenced translation", async () => {
+    let currentState: ReaderState = { ...DEFAULT_READER_STATE };
+    const setReader = (action: React.SetStateAction<ReaderState>) => {
+      currentState = typeof action === "function" ? action(currentState) : action;
+    };
+
+    const { result } = renderHook(() =>
+      useSearch(currentState, setReader, mockAvailability, mockBooks, mockTranslations)
+    );
+
+    act(() => {
+      result.current.setSearch("John 3:16 @muling");
+    });
+
+    await act(async () => {
+      await result.current.submitSearch();
+    });
+
+    expect(currentState.parallel).toBe(false);
+    expect(currentState.left.translationId).toBe("muling");
+  });
+
   it("renders English in left panel and Latin in right panel for 'gen 1 /eng lat'", async () => {
     let currentState: ReaderState = { ...DEFAULT_READER_STATE };
     const setReader = (action: React.SetStateAction<ReaderState>) => {
@@ -159,4 +190,3 @@ describe("useSearch panel rendering logic", () => {
     });
   });
 });
-

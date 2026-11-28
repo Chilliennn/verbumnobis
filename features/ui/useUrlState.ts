@@ -6,7 +6,8 @@ const TRANSLATION_TO_ALIAS: Record<string, string> = {
   catholic_org: "co",
   sigao: "sg",
   shinkyo: "sk",
-  vulgate: "vg"
+  vulgate: "vg",
+  original: "or"
 };
 
 const ALIAS_TO_TRANSLATION = new Map<string, string>();

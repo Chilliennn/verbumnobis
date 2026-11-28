@@ -78,6 +78,20 @@ describe("extractLanguageModifiers", () => {
     expect(result.reference).toBe("John 3:16");
   });
 
+  it("extracts the Muling translation tag", () => {
+    const result = extractLanguageModifiers("John 3:16 @muling");
+    expect(result.translationId).toBe("muling");
+    expect(result.reference).toBe("John 3:16");
+  });
+
+  it.each(["chi", "zh", "chinese"])("does not resolve generic Chinese alias %s", (alias) => {
+    expect(extractLanguageModifiers(`John 3:16 @${alias}`)).toEqual({
+      reference: `John 3:16 @${alias}`,
+      translationId: undefined,
+      rightTranslationId: undefined
+    });
+  });
+
   it("handles multiple tags", () => {
     const result = extractLanguageModifiers("John 3:16 @sigao @catholic");
     expect(result.translationId).toBe("sigao");

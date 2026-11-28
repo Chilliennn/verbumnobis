@@ -948,6 +948,17 @@ button {
   background: var(--white);
 }
 
+.verse-rtl {
+  direction: rtl;
+  text-align: right;
+  line-height: 2;
+}
+
+.verse-rtl .verse-number {
+  margin-right: 0;
+  margin-left: 6px;
+}
+
 .verse-highlight {
   background: rgba(153, 27, 27, 0.08);
   border-radius: 4px;
