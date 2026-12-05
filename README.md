@@ -11,6 +11,7 @@ A modern, responsive Catholic Bible reader built for parallel study across multi
 - **Passage Picker** — Navigate by book, chapter, and verse with intuitive dropdowns
 - **Translation Selector** — Switch between 4 Catholic translations instantly
 - **Search & Reference Input** — Jump to any verse using natural language (e.g., "John 3:16", "Psalm 23")
+- **Catholic Topic Commands** — Search commands such as `/holy-mass`, `/eucharist`, or `/our-father` to open curated Scripture passages in both reader panels; the search guide lists all topics, Catholic Answers sources, and suggestions for mistyped commands
 - **Light/Dark Mode** — Automatic system detection with manual override
 - **Heading Toggle** — Show/hide sectional headings for cleaner reading
 - **Verse Synchronization** — Both panels stay aligned on the same passage

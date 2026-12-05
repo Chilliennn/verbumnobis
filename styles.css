@@ -1094,6 +1094,58 @@ button {
   background: var(--brand-50);
 }
 
+.search-topic-results {
+  margin-bottom: 12px;
+}
+
+.search-topic-card {
+  overflow: hidden;
+  border: 1px solid var(--stone-200);
+  border-radius: 7px;
+  background: var(--white);
+}
+
+.search-topic-select {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+.search-topic-select:hover {
+  border-color: transparent;
+}
+
+.search-topic-title {
+  font-weight: 700;
+  color: var(--stone-800);
+}
+
+.search-topic-references {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--stone-500);
+}
+
+.search-topic-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 0 16px 12px;
+  font-size: 13px;
+}
+
+.search-topic-sources a,
+.topic-guide-item a {
+  color: var(--brand-800);
+  font-weight: 600;
+}
+
+.search-topic-sources a:hover,
+.topic-guide-item a:hover {
+  color: var(--brand-900);
+}
+
 .search-result-ref {
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 12px;
@@ -2481,6 +2533,16 @@ button {
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 12.5px;
+}
+
+.topic-guide-category h3 {
+  margin: 14px 0 6px;
+  font-size: 13px;
+  color: var(--stone-700);
+}
+
+.topic-guide-item {
+  line-height: 1.6;
 }
 
 .tab-desc {

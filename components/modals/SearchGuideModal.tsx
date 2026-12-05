@@ -1,3 +1,5 @@
+import { TOPIC_COMMANDS } from "../../features/search/topicCommands";
+
 interface SearchGuideModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -5,6 +7,7 @@ interface SearchGuideModalProps {
 
 export function SearchGuideModal({ isOpen, onClose }: SearchGuideModalProps) {
   if (!isOpen) return null;
+  const topicCategories = [...new Set(TOPIC_COMMANDS.map((command) => command.category))];
 
   return (
     <div className="modal-overlay" onClick={onClose}>
@@ -50,6 +53,33 @@ export function SearchGuideModal({ isOpen, onClose }: SearchGuideModalProps) {
             <p>&bull; Japanese (新共同訳): <code>jap</code>, <code>jpn</code>, <code>ja</code>, <code>shinkyo</code>, <code>japanese</code>, <code>新共同訳</code></p>
             <p>&bull; Latin (Vulgate): <code>lat</code>, <code>la</code>, <code>vulgate</code>, <code>latin</code></p>
             <p>&bull; Original (Greek/Hebrew/Aramaic): <code>ori</code>, <code>orig</code>, <code>original</code>, <code>grk</code>, <code>heb</code></p>
+          </div>
+
+          <div className="guide-card">
+            <strong>Common Catholic Questions</strong>
+            <p>Enter a slash command in search to open its Scripture passages in both reader panels. Misspelled commands may show suggestions.</p>
+            {topicCategories.map((category) => (
+              <section className="topic-guide-category" key={category}>
+                <h3>{category}</h3>
+                {TOPIC_COMMANDS.filter((command) => command.category === category).map((command) => (
+                  <p className="topic-guide-item" key={command.slug}>
+                    <code>{command.slug}</code>
+                    {command.aliases.length > 0 && (
+                      <span> (also {command.aliases.map((alias) => <code key={alias}>{alias}</code>)})</span>
+                    )}
+                    {" — "}{command.title}.{" "}
+                    {command.sources.map((source, index) => (
+                      <span key={source.url}>
+                        {index > 0 ? "; " : ""}
+                        <a href={source.url} rel="noopener noreferrer" target="_blank">
+                          {source.title}
+                        </a>
+                      </span>
+                    ))}
+                  </p>
+                ))}
+              </section>
+            ))}
           </div>
         </div>
       </div>

@@ -189,4 +189,61 @@ describe("useSearch panel rendering logic", () => {
       verseFilter: undefined
     });
   });
+
+  it("shows a topic command for an alias and opens its references in both panels", async () => {
+    let currentState: ReaderState = { ...DEFAULT_READER_STATE };
+    const setReader = (action: React.SetStateAction<ReaderState>) => {
+      currentState = typeof action === "function" ? action(currentState) : action;
+    };
+
+    const { result } = renderHook(() =>
+      useSearch(currentState, setReader, mockAvailability, mockBooks, mockTranslations)
+    );
+
+    act(() => {
+      result.current.setSearch("/eucharist");
+    });
+
+    await act(async () => {
+      await result.current.submitSearch();
+    });
+
+    expect(result.current.topicCommandResults.map((command) => command.slug))
+      .toEqual(["/real-presence"]);
+
+    act(() => {
+      result.current.navigateToTopicCommand(result.current.topicCommandResults[0]);
+    });
+
+    expect(currentState.parallel).toBe(true);
+    expect(currentState.left.translationId).toBe("catholic_org");
+    expect(currentState.right.translationId).toBe("sigao");
+    expect(currentState.left.bookCode).toBe("JHN");
+    expect(currentState.left.chapter).toBe(6);
+    expect(currentState.left.passages).toHaveLength(3);
+    expect(currentState.right.passages).toEqual(currentState.left.passages);
+  });
+
+  it("offers similar commands for misspelled slash commands", async () => {
+    let currentState: ReaderState = { ...DEFAULT_READER_STATE };
+    const setReader = (action: React.SetStateAction<ReaderState>) => {
+      currentState = typeof action === "function" ? action(currentState) : action;
+    };
+
+    const { result } = renderHook(() =>
+      useSearch(currentState, setReader, mockAvailability, mockBooks, mockTranslations)
+    );
+
+    act(() => {
+      result.current.setSearch("/holy-mas");
+    });
+
+    await act(async () => {
+      await result.current.submitSearch();
+    });
+
+    expect(result.current.topicCommandSuggestions.map((command) => command.slug))
+      .toContain("/holy-mass");
+    expect(result.current.searchResults).toEqual([]);
+  });
 });

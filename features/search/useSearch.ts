@@ -4,6 +4,12 @@ import { parseSearchQuery, parseReference, extractLanguageModifiers } from "../.
 import { getBookName, getBookLanguageName } from "../../lib/data/book_names";
 import { translations as supportedTranslations } from "../../lib/data/translations";
 import type { Book, Translation } from "../../lib/bible/repository";
+import {
+  findTopicCommand,
+  getTopicPassages,
+  suggestTopicCommands,
+  type TopicCommand
+} from "./topicCommands";
 
 export interface SearchResultItem {
   bookCode: string;
@@ -60,6 +66,8 @@ export function useSearch(
   const [search, setSearch] = useState(reader.search ?? "");
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<SearchResultItem[]>([]);
+  const [topicCommandResults, setTopicCommandResults] = useState<TopicCommand[]>([]);
+  const [topicCommandSuggestions, setTopicCommandSuggestions] = useState<TopicCommand[]>([]);
   const [searchEmpty, setSearchEmpty] = useState(false);
   const searchDropdownRef = useRef<HTMLDivElement>(null);
   const searchRequest = useRef(0);
@@ -67,6 +75,8 @@ export function useSearch(
   function dismissSearch() {
     searchRequest.current++;
     setSearchResults([]);
+    setTopicCommandResults([]);
+    setTopicCommandSuggestions([]);
     setSearchEmpty(false);
   }
 
@@ -145,12 +155,27 @@ export function useSearch(
   const submitSearch = useCallback(async (): Promise<boolean> => {
     const request = ++searchRequest.current;
     setSearchResults([]);
+    setTopicCommandResults([]);
+    setTopicCommandSuggestions([]);
     setSearchEmpty(false);
 
     const trimmed = search.trim();
     if (!trimmed) {
       setSearchQuery("");
       setSearchResults([]);
+      return false;
+    }
+
+    if (trimmed.startsWith("/")) {
+      const command = findTopicCommand(trimmed);
+      if (command) {
+        setTopicCommandResults([command]);
+      } else {
+        const suggestions = suggestTopicCommands(trimmed);
+        setTopicCommandSuggestions(suggestions);
+        setSearchEmpty(suggestions.length === 0);
+      }
+      setSearchQuery("");
       return false;
     }
 
@@ -294,18 +319,50 @@ export function useSearch(
     setSearchQuery("");
   }
 
+  function navigateToTopicCommand(command: TopicCommand) {
+    const passages = getTopicPassages(command);
+    const firstPassage = passages[0];
+    if (!firstPassage) {
+      throw new Error(`Topic command ${command.slug} has no Scripture references`);
+    }
+
+    setReader((state) => ({
+      ...state,
+      search,
+      parallel: true,
+      left: {
+        ...state.left,
+        ...firstPassage,
+        passages
+      },
+      right: {
+        ...state.right,
+        ...firstPassage,
+        passages
+      }
+    }));
+    setSearchResults([]);
+    setTopicCommandResults([]);
+    setTopicCommandSuggestions([]);
+    setSearchEmpty(false);
+    setSearchQuery("");
+  }
+
   return {
     search,
     setSearch,
     searchQuery,
     setSearchQuery,
     searchResults,
+    topicCommandResults,
+    topicCommandSuggestions,
     searchEmpty,
     searchDropdownRef,
     dismissSearch,
     submitSearch,
     clearSearch,
     navigateToResult,
+    navigateToTopicCommand,
     getBookName: (bookCode: string, translationId?: string) => {
       const translation = translations.find((t) => t.id === translationId);
       const language = translation ? getBookLanguageName(translation.language) : "en";
