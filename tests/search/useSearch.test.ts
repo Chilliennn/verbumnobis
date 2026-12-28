@@ -246,6 +246,73 @@ describe("useSearch panel rendering logic", () => {
     expect(currentState.left.passages).toEqual(currentState.right.passages);
   });
 
+  it("opens a natural topic phrase without requiring slash or hyphens", async () => {
+    let currentState: ReaderState = { ...DEFAULT_READER_STATE };
+    const setReader = (action: React.SetStateAction<ReaderState>) => {
+      currentState = typeof action === "function" ? action(currentState) : action;
+    };
+
+    const { result } = renderHook(() =>
+      useSearch(currentState, setReader, mockAvailability, mockBooks, mockTranslations)
+    );
+
+    act(() => {
+      result.current.setSearch("holy mass eng sigao");
+    });
+
+    let handled = false;
+    await act(async () => {
+      handled = await result.current.submitSearch();
+    });
+
+    expect(handled).toBe(true);
+    expect(currentState.left.translationId).toBe("catholic_org");
+    expect(currentState.right.translationId).toBe("sigao");
+    expect(currentState.left.passages).toHaveLength(26);
+  });
+
+  it("suggests the Ten Commandments while typing the short prefix ten", () => {
+    let currentState: ReaderState = { ...DEFAULT_READER_STATE };
+    const setReader = (action: React.SetStateAction<ReaderState>) => {
+      currentState = typeof action === "function" ? action(currentState) : action;
+    };
+
+    const { result } = renderHook(() =>
+      useSearch(currentState, setReader, mockAvailability, mockBooks, mockTranslations)
+    );
+
+    act(() => {
+      result.current.setSearch("ten");
+    });
+
+    expect(result.current.topicCommandSuggestions.map((command) => command.slug))
+      .toContain("/10-commandments");
+  });
+
+  it("opens a Catholic Chinese topic phrase directly", async () => {
+    let currentState: ReaderState = { ...DEFAULT_READER_STATE };
+    const setReader = (action: React.SetStateAction<ReaderState>) => {
+      currentState = typeof action === "function" ? action(currentState) : action;
+    };
+
+    const { result } = renderHook(() =>
+      useSearch(currentState, setReader, mockAvailability, mockBooks, mockTranslations)
+    );
+
+    act(() => {
+      result.current.setSearch("圣体圣事");
+    });
+
+    let handled = false;
+    await act(async () => {
+      handled = await result.current.submitSearch();
+    });
+
+    expect(handled).toBe(true);
+    expect(currentState.left.bookCode).toBe("JHN");
+    expect(currentState.left.passages).toHaveLength(3);
+  });
+
   it("opens the Holy Mass outline with labeled passages from the Introductory Rites to dismissal", async () => {
     let currentState: ReaderState = { ...DEFAULT_READER_STATE };
     const setReader = (action: React.SetStateAction<ReaderState>) => {

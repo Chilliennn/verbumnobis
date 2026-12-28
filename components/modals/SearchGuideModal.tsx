@@ -57,8 +57,8 @@ export function SearchGuideModal({ isOpen, onClose }: SearchGuideModalProps) {
 
           <div className="guide-card">
             <strong>Common Catholic Questions</strong>
-            <p>Enter a slash command in search to open its Scripture passages in both reader panels. Misspelled commands may show suggestions.</p>
-            <p>Add one translation shortcut to use it in both panels, or two to choose the left and right translations, for example <code>/holy-mass eng sigao</code>. Correct commands open directly without a result row.</p>
+            <p>Search a topic using its command or an everyday phrase; slashes, spaces, and hyphens are optional. For example, <code>holy mass</code>, <code>Ten Commandments</code>, or <code>十诫</code>. Topic suggestions appear as you type; selecting one opens its Scripture passages in both reader panels.</p>
+            <p>Add one translation shortcut to use it in both panels, or two to choose the left and right translations, for example <code>holy mass eng sigao</code>. Exact topic matches open directly when submitted.</p>
             {topicCategories.map((category) => (
               <section className="topic-guide-category" key={category}>
                 <h3>{category}</h3>

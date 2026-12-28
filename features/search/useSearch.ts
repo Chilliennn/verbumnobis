@@ -64,13 +64,20 @@ export function useSearch(
   books: Book[],
   translations: Translation[]
 ) {
-  const [search, setSearch] = useState(reader.search ?? "");
+  const [search, setSearchState] = useState(reader.search ?? "");
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<SearchResultItem[]>([]);
   const [topicCommandSuggestions, setTopicCommandSuggestions] = useState<TopicCommand[]>([]);
   const [searchEmpty, setSearchEmpty] = useState(false);
   const searchDropdownRef = useRef<HTMLDivElement>(null);
   const searchRequest = useRef(0);
+
+  const setSearch = useCallback((value: string) => {
+    setSearchState(value);
+    setTopicCommandSuggestions(suggestTopicCommands(value));
+    setSearchEmpty(false);
+    setSearchResults([]);
+  }, []);
 
   function dismissSearch() {
     searchRequest.current++;
@@ -202,23 +209,26 @@ export function useSearch(
       return false;
     }
 
+    const parsedCommand = parseTopicCommandQuery(trimmed);
+    if (parsedCommand) {
+      navigateToTopicCommand(parsedCommand.command, parsedCommand.translationIds);
+      return true;
+    }
+
     if (trimmed.startsWith("/")) {
-      const parsedCommand = parseTopicCommandQuery(trimmed);
-      if (parsedCommand) {
-        navigateToTopicCommand(parsedCommand.command, parsedCommand.translationIds);
-        return true;
-      } else {
-        const commandToken = trimmed.split(/\s+/, 1)[0];
-        const suggestions = suggestTopicCommands(commandToken);
-        setTopicCommandSuggestions(suggestions);
-        setSearchEmpty(suggestions.length === 0);
-      }
+      const suggestions = suggestTopicCommands(trimmed);
+      setTopicCommandSuggestions(suggestions);
+      setSearchEmpty(suggestions.length === 0);
       setSearchQuery("");
       return false;
     }
 
+    const topicSuggestions = suggestTopicCommands(trimmed);
+    setTopicCommandSuggestions(topicSuggestions);
+
     const results = parseSearchQuery(trimmed);
     if (results.length > 0) {
+      setTopicCommandSuggestions([]);
       const passages = results.map((result) => ({
         bookCode: result.panel.bookCode,
         chapter: result.panel.chapter,
@@ -255,6 +265,7 @@ export function useSearch(
 
     const referenceResult = parseReference(trimmed);
     if (referenceResult) {
+      setTopicCommandSuggestions([]);
       const verseFilter =
         referenceResult.verse !== undefined
           ? { start: referenceResult.verse, end: referenceResult.verse }
@@ -322,7 +333,7 @@ export function useSearch(
 
     if (request !== searchRequest.current) return false;
     setSearchResults(matches);
-    setSearchEmpty(matches.length === 0);
+    setSearchEmpty(matches.length === 0 && topicSuggestions.length === 0);
     setSearchQuery("");
     return false;
   }, [search, setReader, availability, books, translations, navigateToTopicCommand]);

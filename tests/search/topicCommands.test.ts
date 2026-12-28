@@ -27,18 +27,32 @@ describe("topic commands", () => {
     }
 
     expect(findTopicCommand("/holy-mass")?.slug).toBe("/holy-mass");
-    expect(findTopicCommand("holy-mass")).toBeUndefined();
+    expect(findTopicCommand("holy-mass")?.slug).toBe("/holy-mass");
   });
 
-  it("suggests nearby commands without fuzzy-matching non-command text", () => {
+  it("matches topic phrases regardless of slash or separators, including Catholic Chinese terms", () => {
+    expect(findTopicCommand("holy mass")?.slug).toBe("/holy-mass");
+    expect(findTopicCommand("holymass")?.slug).toBe("/holy-mass");
+    expect(findTopicCommand("/holy mass")?.slug).toBe("/holy-mass");
+    expect(findTopicCommand("十诫")?.slug).toBe("/10-commandments");
+    expect(findTopicCommand("圣体圣事")?.slug).toBe("/real-presence");
+    expect(findTopicCommand("圣母升天")?.slug).toBe("/assumption-of-mary");
+  });
+
+  it("suggests nearby topics for plain phrases and short prefixes", () => {
     expect(suggestTopicCommands("/holy-mas").map((command) => command.slug))
       .toContain("/holy-mass");
-    expect(suggestTopicCommands("holy-mas")).toEqual([]);
+    expect(suggestTopicCommands("holy mas").map((command) => command.slug))
+      .toContain("/holy-mass");
+    expect(suggestTopicCommands("ten").map((command) => command.slug))
+      .toContain("/10-commandments");
+    expect(suggestTopicCommands("圣体圣").map((command) => command.slug))
+      .toContain("/real-presence");
     expect(suggestTopicCommands("/completely-unrelated")).toEqual([]);
     expect(suggestTopicCommands("/eucharist")).toEqual([]);
   });
 
-  it("parses one or two translation shortcuts after a command", () => {
+  it("parses translation shortcuts after slash commands and natural topic phrases", () => {
     expect(parseTopicCommandQuery("/eucharist eng sigao")).toEqual({
       command: TOPIC_COMMANDS.find((command) => command.slug === "/real-presence"),
       translationIds: ["catholic_org", "sigao"]
@@ -51,6 +65,12 @@ describe("topic commands", () => {
       .toEqual(["catholic_org", "sigao"]);
     expect(parseTopicCommandQuery("/holy-mass eng sigao muling")).toBeUndefined();
     expect(parseTopicCommandQuery("/holy-mass invalid")).toBeUndefined();
+    expect(parseTopicCommandQuery("holy mass eng sigao")).toEqual({
+      command: TOPIC_COMMANDS.find((command) => command.slug === "/holy-mass"),
+      translationIds: ["catholic_org", "sigao"]
+    });
+    expect(parseTopicCommandQuery("/holy mass eng sigao")?.translationIds)
+      .toEqual(["catholic_org", "sigao"]);
     expect(parseTopicCommandTranslationIds("/not-a-command eng sigao"))
       .toEqual(["catholic_org", "sigao"]);
     expect(parseTopicCommandTranslationIds("/not-a-command invalid")).toBeUndefined();

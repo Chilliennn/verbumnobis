@@ -180,7 +180,7 @@ export default function App() {
             <div className="search-results-header">
               <div className="search-results-title">
                 {topicCommandSuggestions.length > 0
-                  ? "Did you mean?"
+                  ? "Suggested topics"
                   : `Search Results (${searchResults.length})`}
               </div>
               <div className="search-results-actions">

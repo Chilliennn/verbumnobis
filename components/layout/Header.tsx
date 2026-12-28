@@ -64,7 +64,7 @@ export function Header({
           <input
             value={search}
             onChange={(event) => onSearchChange(event.target.value)}
-            placeholder="Search Scripture, passages, or words..."
+            placeholder="Search Scripture, topics, or words..."
             aria-label="Search Bible"
           />
           <button
