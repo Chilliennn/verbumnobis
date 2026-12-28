@@ -4,6 +4,7 @@ interface HeaderProps {
   search: string;
   onSearchChange: (value: string) => void;
   onSearchSubmit: () => void;
+  onSearchFocus?: () => void;
   onToggleFontModal?: () => void;
   onOpenGuideModal?: () => void;
   onOpenHubModal?: () => void;
@@ -17,6 +18,7 @@ export function Header({
   search,
   onSearchChange,
   onSearchSubmit,
+  onSearchFocus,
   onToggleFontModal,
   onOpenGuideModal,
   onOpenHubModal,
@@ -64,6 +66,7 @@ export function Header({
           <input
             value={search}
             onChange={(event) => onSearchChange(event.target.value)}
+            onFocus={onSearchFocus}
             placeholder="Search Scripture, topics, or words..."
             aria-label="Search Bible"
           />

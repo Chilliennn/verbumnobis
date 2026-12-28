@@ -49,12 +49,15 @@ export default function App() {
     searchResults,
     topicCommandSuggestions,
     searchEmpty,
+    searchLoading,
+    searchErrors,
     searchDropdownRef,
     dismissSearch,
     submitSearch,
     clearSearch,
     navigateToResult,
     navigateToTopicCommand,
+    preloadSearchIndex,
     getBookName,
     getTranslationName
   } = useSearch(reader, setReader, availability, books, translations);
@@ -157,6 +160,7 @@ export default function App() {
         dark={dark}
         onToggleTheme={toggleTheme}
         search={search}
+        onSearchFocus={() => preloadSearchIndex(reader.left.translationId)}
         onSearchChange={(value) => {
           dismissSearch();
           setSearch(value);
@@ -174,14 +178,16 @@ export default function App() {
         onOpenDrawer={openDrawer}
       />
 
-      {(searchResults.length > 0 || topicCommandSuggestions.length > 0 || searchEmpty) && (
+      {(searchResults.length > 0 || topicCommandSuggestions.length > 0 || searchEmpty || searchLoading || searchErrors.length > 0) && (
         <div ref={searchDropdownRef} className="search-dropdown">
           <div className="search-results">
             <div className="search-results-header">
               <div className="search-results-title">
                 {topicCommandSuggestions.length > 0
                   ? "Suggested topics"
-                  : `Search Results (${searchResults.length})`}
+                  : searchLoading
+                    ? `Searching… (${searchResults.length} so far)`
+                    : `Search Results (${searchResults.length})`}
               </div>
               <div className="search-results-actions">
                 <button className="search-results-clear" onClick={clearSearch} type="button">Clear</button>
@@ -226,6 +232,11 @@ export default function App() {
             ) : searchEmpty ? (
               <div className="search-empty">No matches found.</div>
             ) : null}
+            {searchErrors.map((error) => (
+              <div className="search-empty" key={error}>
+                Some search results could not be loaded ({error}).
+              </div>
+            ))}
             {topicCommandSuggestions.length > 0 && (
               <div className="search-empty">Select a suggestion to open its Scripture passages.</div>
             )}

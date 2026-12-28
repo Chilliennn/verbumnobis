@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "npx kill-port 5173 5174 5175 && vite",
     "build": "tsx scripts/build_search_index.ts && tsc -b && vite build",
+    "benchmark:search": "tsx scripts/benchmark_search.ts",
     "preview": "vite preview",
     "validate:data": "tsx scripts/validate_data.ts",
     "test": "vitest run",

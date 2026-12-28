@@ -11,51 +11,14 @@ import {
   suggestTopicCommands,
   type TopicCommand
 } from "./topicCommands";
+import type { SearchResultItem } from "./searchIndex";
+import {
+  cancelSearch as cancelSearchWorker,
+  preloadSearchIndex as preloadSearchIndexWorker,
+  startSearch
+} from "./searchWorkerClient";
 
-export interface SearchResultItem {
-  bookCode: string;
-  chapter: number;
-  verse: number;
-  text: string;
-  translationId?: string;
-}
-
-interface SearchIndexVerse extends SearchResultItem {
-  translationId: string;
-}
-
-interface SearchIndex {
-  version: number;
-  translationId: string;
-  verses: SearchIndexVerse[];
-  postings: Record<string, number[]>;
-}
-
-const searchIndexCache = new Map<string, Promise<SearchIndex | null>>();
-
-function loadSearchIndex(translationId: string): Promise<SearchIndex | null> {
-  const cached = searchIndexCache.get(translationId);
-  if (cached) return cached;
-
-  const request = fetch(
-    `${import.meta.env.BASE_URL}data/search/${translationId}.json`
-  )
-    .then(async (response) => {
-      if (!response.ok) return null;
-      return await response.json() as SearchIndex;
-    })
-    .catch(() => null);
-  searchIndexCache.set(translationId, request);
-  return request;
-}
-
-function normalizeSearchText(text: string): string {
-  return text.normalize("NFKC").toLowerCase();
-}
-
-function getSearchTokens(text: string): string[] {
-  return [...new Set(normalizeSearchText(text).match(/[\p{L}\p{N}]+/gu) ?? [])];
-}
+export type { SearchResultItem } from "./searchIndex";
 
 export function useSearch(
   reader: ReaderState,
@@ -69,21 +32,36 @@ export function useSearch(
   const [searchResults, setSearchResults] = useState<SearchResultItem[]>([]);
   const [topicCommandSuggestions, setTopicCommandSuggestions] = useState<TopicCommand[]>([]);
   const [searchEmpty, setSearchEmpty] = useState(false);
+  const [searchLoading, setSearchLoading] = useState(false);
+  const [searchErrors, setSearchErrors] = useState<string[]>([]);
   const searchDropdownRef = useRef<HTMLDivElement>(null);
   const searchRequest = useRef(0);
 
+  const preloadSearchIndex = useCallback((translationId: string) => {
+    preloadSearchIndexWorker(translationId, import.meta.env.BASE_URL);
+  }, []);
+
   const setSearch = useCallback((value: string) => {
+    const requestId = searchRequest.current;
+    searchRequest.current++;
+    cancelSearchWorker(requestId);
     setSearchState(value);
     setTopicCommandSuggestions(suggestTopicCommands(value));
     setSearchEmpty(false);
+    setSearchLoading(false);
+    setSearchErrors([]);
     setSearchResults([]);
   }, []);
 
   function dismissSearch() {
+    const requestId = searchRequest.current;
     searchRequest.current++;
+    cancelSearchWorker(requestId);
     setSearchResults([]);
     setTopicCommandSuggestions([]);
     setSearchEmpty(false);
+    setSearchLoading(false);
+    setSearchErrors([]);
   }
 
   useEffect(() => {
@@ -113,49 +91,6 @@ export function useSearch(
     }
     const availableSet = new Set(availableCodes);
     return books.filter((item) => availableSet.has(item.code));
-  }
-
-  async function searchFullText(
-    query: string,
-    translationId: string,
-    bookCodes: string[],
-    request: number
-  ): Promise<SearchResultItem[]> {
-    if (request !== searchRequest.current) return [];
-
-    const index = await loadSearchIndex(translationId);
-    if (!index || request !== searchRequest.current) return [];
-
-    const normalized = normalizeSearchText(query);
-    const availableBooks = new Set(bookCodes);
-    let candidateIds: Set<number> | undefined;
-    const queryTokens = getSearchTokens(normalized);
-
-    for (const queryToken of queryTokens) {
-      const tokenMatches = Object.entries(index.postings)
-        .filter(([token]) => token.includes(queryToken))
-        .flatMap(([, ids]) => ids);
-      const tokenIds = new Set(tokenMatches);
-
-      if (!candidateIds) {
-        candidateIds = tokenIds;
-      } else {
-        candidateIds = new Set(
-          [...candidateIds].filter((id) => tokenIds.has(id))
-        );
-      }
-
-      if (candidateIds.size === 0) return [];
-    }
-
-    return [...(candidateIds ?? [])]
-      .sort((left, right) => left - right)
-      .map((id) => index.verses[id])
-      .filter((verse) =>
-        availableBooks.has(verse.bookCode) &&
-        normalizeSearchText(verse.text).includes(normalized)
-      )
-      .slice(0, 200);
   }
 
   const navigateToTopicCommand = useCallback((
@@ -197,10 +132,14 @@ export function useSearch(
   }, [search, setReader]);
 
   const submitSearch = useCallback(async (): Promise<boolean> => {
+    const previousRequestId = searchRequest.current;
     const request = ++searchRequest.current;
+    cancelSearchWorker(previousRequestId);
     setSearchResults([]);
     setTopicCommandSuggestions([]);
     setSearchEmpty(false);
+    setSearchLoading(false);
+    setSearchErrors([]);
 
     const trimmed = search.trim();
     if (!trimmed) {
@@ -321,22 +260,58 @@ export function useSearch(
     const searchTranslations = translationId
       ? supportedTranslations.filter((translation) => translation.id === translationId)
       : supportedTranslations;
+    const orderedTranslations = [
+      ...searchTranslations.filter((translation) => translation.id === reader.left.translationId),
+      ...searchTranslations.filter((translation) => translation.id !== reader.left.translationId)
+    ];
 
-    const matches: SearchResultItem[] = [];
-    for (const translation of searchTranslations) {
-      if (request !== searchRequest.current) return false;
-      matches.push(...await searchFullText(
-        textQuery, translation.id,
-        getAvailableBooks(translation.id).map((book) => book.code), request
-      ));
-    }
-
-    if (request !== searchRequest.current) return false;
-    setSearchResults(matches);
-    setSearchEmpty(matches.length === 0 && topicSuggestions.length === 0);
+    setSearchLoading(true);
+    let resultCount = 0;
+    let errorCount = 0;
+    startSearch(
+      request,
+      textQuery,
+      orderedTranslations.map((translation) => ({
+        id: translation.id,
+        bookCodes: getAvailableBooks(translation.id).map((book) => book.code)
+      })),
+      import.meta.env.BASE_URL,
+      (event) => {
+        if (event.requestId !== searchRequest.current) return;
+        if (event.type === "results") {
+          resultCount += event.results.length;
+          setSearchResults((current) => [...current, ...event.results]);
+          if (import.meta.env.DEV) {
+            console.info(
+              `[search-performance] ${event.translationId}: fetch ${event.fetchMs.toFixed(1)} ms; ` +
+              `parse ${event.parseMs.toFixed(1)} ms; match ${event.searchMs.toFixed(1)} ms; ` +
+              `${event.vocabularyEntriesScanned} tokens scanned; ${event.candidateCount} candidates`
+            );
+          }
+        } else if (event.type === "error") {
+          errorCount++;
+          setSearchErrors((current) => [
+            ...current,
+            `${event.translationId}: ${event.message}`
+          ]);
+        } else {
+          setSearchLoading(false);
+          setSearchEmpty(
+            resultCount === 0 &&
+            errorCount === 0 &&
+            topicSuggestions.length === 0
+          );
+          if (import.meta.env.DEV) {
+            console.info(
+              `[search-performance] completed in ${event.elapsedMs.toFixed(1)} ms`
+            );
+          }
+        }
+      }
+    );
     setSearchQuery("");
     return false;
-  }, [search, setReader, availability, books, translations, navigateToTopicCommand]);
+  }, [search, setReader, availability, books, translations, navigateToTopicCommand, reader.left.translationId]);
 
   function clearSearch() {
     dismissSearch();
@@ -348,6 +323,9 @@ export function useSearch(
   }
 
   function navigateToResult(result: SearchResultItem) {
+    const requestId = searchRequest.current;
+    searchRequest.current++;
+    cancelSearchWorker(requestId);
     setReader((state) => ({
       ...state,
       search,
@@ -364,6 +342,7 @@ export function useSearch(
         verseFilter: { start: result.verse, end: result.verse }
       }
     }));
+    setSearchLoading(false);
     setSearchResults([]);
     setSearchQuery("");
   }
@@ -376,12 +355,15 @@ export function useSearch(
     searchResults,
     topicCommandSuggestions,
     searchEmpty,
+    searchLoading,
+    searchErrors,
     searchDropdownRef,
     dismissSearch,
     submitSearch,
     clearSearch,
     navigateToResult,
     navigateToTopicCommand,
+    preloadSearchIndex,
     getBookName: (bookCode: string, translationId?: string) => {
       const translation = translations.find((t) => t.id === translationId);
       const language = translation ? getBookLanguageName(translation.language) : "en";

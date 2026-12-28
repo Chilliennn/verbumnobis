@@ -11,6 +11,7 @@ A modern, responsive Catholic Bible reader built for parallel study across multi
 - **Passage Picker** — Navigate by book, chapter, and verse with intuitive dropdowns
 - **Translation Selector** — Switch between 4 Catholic translations instantly
 - **Search & Reference Input** — Jump to any verse using natural language (e.g., "John 3:16", "Psalm 23")
+- **Full-Text Search** — Search translations in a Web Worker, with the selected translation prioritized and results shown as each translation finishes
 - **Catholic Topic Commands** — Search commands such as `/holy-mass`, `/eucharist`, or `/our-father` to open curated Scripture passages in both reader panels; the search guide lists all topics, Catholic Answers sources, and suggestions for mistyped commands
 - **Light/Dark Mode** — Automatic system detection with manual override
 - **Heading Toggle** — Show/hide sectional headings for cleaner reading
@@ -176,6 +177,18 @@ npm run test:ui
 ```
 
 Test files live in `tests/` and alongside components as `*.test.tsx`.
+
+### Search Performance
+
+```bash
+# Compare the legacy and current query algorithms against generated indexes
+npm run benchmark:search
+
+# Benchmark a different phrase
+npm run benchmark:search -- "Jesus Christ"
+```
+
+The benchmark reports local file-read, JSON-parse, and query times and verifies that both algorithms return the same verse locations. These are not browser network timings; the development console also reports per-translation fetch, parse, and match timings during full-text searches.
 
 ---
 
