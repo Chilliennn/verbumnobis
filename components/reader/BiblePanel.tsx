@@ -219,6 +219,7 @@ export function BiblePanel({
           const displayBookName = getBookName(passage.bookCode, bookLanguage);
           return (
             <section className="passage-section" data-passage-index={index} key={`${passage.bookCode}-${passage.chapter}-${index}`}>
+              {passage.label && <h2 className="passage-label">{passage.label}</h2>}
               <div className="panel-header">
                 <div className="panel-head-row">
                   <div className="selector-wrapper">

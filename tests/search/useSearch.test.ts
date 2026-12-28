@@ -190,7 +190,7 @@ describe("useSearch panel rendering logic", () => {
     });
   });
 
-  it("shows a topic command for an alias and opens its references in both panels", async () => {
+  it("opens a correct topic command directly without showing a result row", async () => {
     let currentState: ReaderState = { ...DEFAULT_READER_STATE };
     const setReader = (action: React.SetStateAction<ReaderState>) => {
       currentState = typeof action === "function" ? action(currentState) : action;
@@ -204,24 +204,75 @@ describe("useSearch panel rendering logic", () => {
       result.current.setSearch("/eucharist");
     });
 
+    let handled = false;
     await act(async () => {
-      await result.current.submitSearch();
+      handled = await result.current.submitSearch();
     });
 
-    expect(result.current.topicCommandResults.map((command) => command.slug))
-      .toEqual(["/real-presence"]);
-
-    act(() => {
-      result.current.navigateToTopicCommand(result.current.topicCommandResults[0]);
-    });
-
+    expect(handled).toBe(true);
     expect(currentState.parallel).toBe(true);
     expect(currentState.left.translationId).toBe("catholic_org");
     expect(currentState.right.translationId).toBe("sigao");
+    expect(currentState.search).toBe("/eucharist");
     expect(currentState.left.bookCode).toBe("JHN");
     expect(currentState.left.chapter).toBe(6);
     expect(currentState.left.passages).toHaveLength(3);
     expect(currentState.right.passages).toEqual(currentState.left.passages);
+    expect(result.current.topicCommandSuggestions).toEqual([]);
+  });
+
+  it("accepts translation shortcuts after a command without an extra modifier slash", async () => {
+    let currentState: ReaderState = { ...DEFAULT_READER_STATE };
+    const setReader = (action: React.SetStateAction<ReaderState>) => {
+      currentState = typeof action === "function" ? action(currentState) : action;
+    };
+
+    const { result } = renderHook(() =>
+      useSearch(currentState, setReader, mockAvailability, mockBooks, mockTranslations)
+    );
+
+    act(() => {
+      result.current.setSearch("/eucharist eng sigao");
+    });
+
+    let handled = false;
+    await act(async () => {
+      handled = await result.current.submitSearch();
+    });
+
+    expect(handled).toBe(true);
+    expect(currentState.left.translationId).toBe("catholic_org");
+    expect(currentState.right.translationId).toBe("sigao");
+    expect(currentState.left.passages).toEqual(currentState.right.passages);
+  });
+
+  it("opens the Holy Mass outline with labeled passages from the Introductory Rites to dismissal", async () => {
+    let currentState: ReaderState = { ...DEFAULT_READER_STATE };
+    const setReader = (action: React.SetStateAction<ReaderState>) => {
+      currentState = typeof action === "function" ? action(currentState) : action;
+    };
+
+    const { result } = renderHook(() =>
+      useSearch(currentState, setReader, mockAvailability, mockBooks, mockTranslations)
+    );
+
+    act(() => {
+      result.current.setSearch("/holy-mass");
+    });
+
+    await act(async () => {
+      await result.current.submitSearch();
+    });
+
+    const passages = currentState.left.passages ?? [];
+    const labels = passages.map((passage) => passage.label);
+    expect(labels).toContain("Greeting: “The grace of our Lord Jesus Christ”");
+    expect(labels).toContain("Kyrie: “Lord, have mercy”");
+    expect(labels).toContain("Sanctus: “Holy, Holy, Holy”");
+    expect(labels).toContain("Doxology: all things are from and through God");
+    expect(labels).toContain("Agnus Dei: “Lamb of God”");
+    expect(labels).toContain("Communion: invited to the Lamb's supper");
+    expect(labels.at(-1)).toBe("Dismissal and mission");
   });
 
   it("offers similar commands for misspelled slash commands", async () => {
@@ -245,5 +296,34 @@ describe("useSearch panel rendering logic", () => {
     expect(result.current.topicCommandSuggestions.map((command) => command.slug))
       .toContain("/holy-mass");
     expect(result.current.searchResults).toEqual([]);
+  });
+
+  it("keeps translation shortcuts when selecting a suggested command", async () => {
+    let currentState: ReaderState = { ...DEFAULT_READER_STATE };
+    const setReader = (action: React.SetStateAction<ReaderState>) => {
+      currentState = typeof action === "function" ? action(currentState) : action;
+    };
+
+    const { result } = renderHook(() =>
+      useSearch(currentState, setReader, mockAvailability, mockBooks, mockTranslations)
+    );
+
+    act(() => {
+      result.current.setSearch("/eucharis eng sigao");
+    });
+
+    await act(async () => {
+      await result.current.submitSearch();
+    });
+
+    const suggestion = result.current.topicCommandSuggestions[0];
+    if (!suggestion) throw new Error("Expected a similar topic command suggestion");
+
+    act(() => {
+      result.current.navigateToTopicCommand(suggestion);
+    });
+
+    expect(currentState.left.translationId).toBe("catholic_org");
+    expect(currentState.right.translationId).toBe("sigao");
   });
 });

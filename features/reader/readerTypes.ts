@@ -2,6 +2,7 @@ export interface PassageState {
   bookCode: string;
   chapter: number;
   verseFilter?: { start: number; end: number };
+  label?: string;
 }
 
 export interface PanelState extends PassageState {

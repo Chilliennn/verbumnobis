@@ -5,8 +5,9 @@ import { getBookName, getBookLanguageName } from "../../lib/data/book_names";
 import { translations as supportedTranslations } from "../../lib/data/translations";
 import type { Book, Translation } from "../../lib/bible/repository";
 import {
-  findTopicCommand,
   getTopicPassages,
+  parseTopicCommandTranslationIds,
+  parseTopicCommandQuery,
   suggestTopicCommands,
   type TopicCommand
 } from "./topicCommands";
@@ -66,7 +67,6 @@ export function useSearch(
   const [search, setSearch] = useState(reader.search ?? "");
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<SearchResultItem[]>([]);
-  const [topicCommandResults, setTopicCommandResults] = useState<TopicCommand[]>([]);
   const [topicCommandSuggestions, setTopicCommandSuggestions] = useState<TopicCommand[]>([]);
   const [searchEmpty, setSearchEmpty] = useState(false);
   const searchDropdownRef = useRef<HTMLDivElement>(null);
@@ -75,7 +75,6 @@ export function useSearch(
   function dismissSearch() {
     searchRequest.current++;
     setSearchResults([]);
-    setTopicCommandResults([]);
     setTopicCommandSuggestions([]);
     setSearchEmpty(false);
   }
@@ -152,10 +151,47 @@ export function useSearch(
       .slice(0, 200);
   }
 
+  const navigateToTopicCommand = useCallback((
+    command: TopicCommand,
+    translationIds?: readonly string[]
+  ) => {
+    const passages = getTopicPassages(command);
+    const firstPassage = passages[0];
+    if (!firstPassage) {
+      throw new Error(`Topic command ${command.slug} has no Scripture references`);
+    }
+
+    const selectedTranslationIds = translationIds ?? parseTopicCommandTranslationIds(search) ?? [];
+    const [leftTranslationId, rightTranslationId] = selectedTranslationIds.length === 2
+      ? selectedTranslationIds
+      : [selectedTranslationIds[0], selectedTranslationIds[0]];
+
+    setReader((state) => ({
+      ...state,
+      search,
+      parallel: true,
+      left: {
+        ...state.left,
+        ...firstPassage,
+        translationId: leftTranslationId ?? state.left.translationId,
+        passages
+      },
+      right: {
+        ...state.right,
+        ...firstPassage,
+        translationId: rightTranslationId ?? state.right.translationId,
+        passages
+      }
+    }));
+    setSearchResults([]);
+    setTopicCommandSuggestions([]);
+    setSearchEmpty(false);
+    setSearchQuery("");
+  }, [search, setReader]);
+
   const submitSearch = useCallback(async (): Promise<boolean> => {
     const request = ++searchRequest.current;
     setSearchResults([]);
-    setTopicCommandResults([]);
     setTopicCommandSuggestions([]);
     setSearchEmpty(false);
 
@@ -167,11 +203,13 @@ export function useSearch(
     }
 
     if (trimmed.startsWith("/")) {
-      const command = findTopicCommand(trimmed);
-      if (command) {
-        setTopicCommandResults([command]);
+      const parsedCommand = parseTopicCommandQuery(trimmed);
+      if (parsedCommand) {
+        navigateToTopicCommand(parsedCommand.command, parsedCommand.translationIds);
+        return true;
       } else {
-        const suggestions = suggestTopicCommands(trimmed);
+        const commandToken = trimmed.split(/\s+/, 1)[0];
+        const suggestions = suggestTopicCommands(commandToken);
         setTopicCommandSuggestions(suggestions);
         setSearchEmpty(suggestions.length === 0);
       }
@@ -287,7 +325,7 @@ export function useSearch(
     setSearchEmpty(matches.length === 0);
     setSearchQuery("");
     return false;
-  }, [search, setReader, availability, books, translations]);
+  }, [search, setReader, availability, books, translations, navigateToTopicCommand]);
 
   function clearSearch() {
     dismissSearch();
@@ -319,42 +357,12 @@ export function useSearch(
     setSearchQuery("");
   }
 
-  function navigateToTopicCommand(command: TopicCommand) {
-    const passages = getTopicPassages(command);
-    const firstPassage = passages[0];
-    if (!firstPassage) {
-      throw new Error(`Topic command ${command.slug} has no Scripture references`);
-    }
-
-    setReader((state) => ({
-      ...state,
-      search,
-      parallel: true,
-      left: {
-        ...state.left,
-        ...firstPassage,
-        passages
-      },
-      right: {
-        ...state.right,
-        ...firstPassage,
-        passages
-      }
-    }));
-    setSearchResults([]);
-    setTopicCommandResults([]);
-    setTopicCommandSuggestions([]);
-    setSearchEmpty(false);
-    setSearchQuery("");
-  }
-
   return {
     search,
     setSearch,
     searchQuery,
     setSearchQuery,
     searchResults,
-    topicCommandResults,
     topicCommandSuggestions,
     searchEmpty,
     searchDropdownRef,

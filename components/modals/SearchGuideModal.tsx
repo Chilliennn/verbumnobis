@@ -58,6 +58,7 @@ export function SearchGuideModal({ isOpen, onClose }: SearchGuideModalProps) {
           <div className="guide-card">
             <strong>Common Catholic Questions</strong>
             <p>Enter a slash command in search to open its Scripture passages in both reader panels. Misspelled commands may show suggestions.</p>
+            <p>Add one translation shortcut to use it in both panels, or two to choose the left and right translations, for example <code>/holy-mass eng sigao</code>. Correct commands open directly without a result row.</p>
             {topicCategories.map((category) => (
               <section className="topic-guide-category" key={category}>
                 <h3>{category}</h3>

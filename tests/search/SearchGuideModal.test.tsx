@@ -10,6 +10,7 @@ describe("SearchGuideModal topic commands", () => {
     expect(screen.getByText("/pater-noster")).toBeDefined();
     expect(screen.getByText("/our-father")).toBeDefined();
     expect(screen.getByText("/eucharist")).toBeDefined();
+    expect(screen.getByText(/\/holy-mass eng sigao/)).toBeDefined();
     expect(screen.getByRole("link", { name: "The Our Father" }))
       .toHaveProperty("href", "https://www.catholic.com/tract/the-lords-prayer");
   });

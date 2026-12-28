@@ -1,4 +1,4 @@
-import { parseSearchQuery } from "../references/parser";
+import { parseSearchQuery, resolveTranslationId } from "../references/parser";
 import type { PassageState } from "../reader/readerTypes";
 
 export interface TopicCommandSource {
@@ -13,7 +13,13 @@ export interface TopicCommand {
   category: string;
   description: string;
   references: string[];
+  passageLabels?: string[];
   sources: TopicCommandSource[];
+}
+
+export interface ParsedTopicCommand {
+  command: TopicCommand;
+  translationIds: string[];
 }
 
 const catholicAnswers = (title: string, slug: string): TopicCommandSource => ({
@@ -27,15 +33,71 @@ export const TOPIC_COMMANDS: TopicCommand[] = [
     aliases: [],
     title: "Is the Holy Mass biblical?",
     category: "Sacraments and worship",
-    description: "The Mass as the Christian sacrifice and memorial of Christ's one sacrifice.",
+    description: "Follow the scriptural roots of the Mass from its opening rites and readings through the Eucharistic Prayer, Communion, and dismissal. Some prayers echo Scripture rather than quote it verbatim.",
     references: [
+      "Matthew 28:19",
+      "2 Corinthians 13:13",
+      "2 Timothy 4:22",
+      "Psalm 51:3-4",
+      "Matthew 9:27",
+      "Luke 2:14",
+      "Nehemiah 8:1-8",
+      "Acts 2:42",
+      "1 Corinthians 15:3-5",
+      "Genesis 14:18-20",
       "Malachi 1:11",
+      "Isaiah 6:3",
+      "Revelation 4:8",
+      "Psalm 118:25-26",
+      "Matthew 21:9",
       "Luke 22:19-20",
       "1 Corinthians 10:16-21",
       "1 Corinthians 11:23-29",
-      "Hebrews 9:24-28"
+      "Romans 11:36",
+      "1 Peter 4:11",
+      "Matthew 6:9-13",
+      "John 14:27",
+      "John 1:29",
+      "Matthew 8:8",
+      "Revelation 19:9",
+      "Acts 1:8"
     ],
-    sources: [catholicAnswers("The Sacrifice of the Mass", "tract/the-sacrifice-of-the-mass")]
+    passageLabels: [
+      "Sign of the Cross",
+      "Greeting: “The grace of our Lord Jesus Christ”",
+      "Greeting response: “The Lord be with your spirit”",
+      "Penitential Act",
+      "Kyrie: “Lord, have mercy”",
+      "Gloria",
+      "Liturgy of the Word: reading and proclamation",
+      "Liturgy of the Word: apostolic teaching",
+      "Profession of faith",
+      "Preparation of the gifts",
+      "Offertory and Eucharistic sacrifice",
+      "Sanctus: “Holy, Holy, Holy”",
+      "Sanctus: heavenly worship",
+      "Benedictus: “Blessed is he who comes”",
+      "Benedictus: Jesus welcomed into Jerusalem",
+      "Eucharistic Prayer: institution of the Eucharist",
+      "Eucharistic Prayer: communion in Christ's body and blood",
+      "Eucharistic Prayer: the Lord's command and memorial",
+      "Doxology: all things are from and through God",
+      "Doxology: glory through Jesus Christ",
+      "Communion Rite: Our Father",
+      "Sign of peace",
+      "Agnus Dei: “Lamb of God”",
+      "Communion: “Lord, I am not worthy”",
+      "Communion: invited to the Lamb's supper",
+      "Dismissal and mission"
+    ],
+    sources: [
+      catholicAnswers("The Mass Is Profoundly Biblical", "magazine/print-edition/the-mass-is-profoundly-biblical"),
+      catholicAnswers("The Sacrifice of the Mass", "tract/the-sacrifice-of-the-mass"),
+      catholicAnswers("Where Does the “Holy, Holy, Holy” Prayer Come From?", "qa/where-does-the-holy-holy-holy-prayer-come-from"),
+      catholicAnswers("The Many Eucharistic Prayers", "magazine/online-edition/the-many-eucharistic-prayers"),
+      catholicAnswers("Asking Forgiveness Is a Big Part of the Mass", "qa/asking-forgiveness-is-a-big-part-of-the-mass"),
+      catholicAnswers("The Apocalyptic Mass", "magazine/print-edition/the-apocalyptic-mass")
+    ]
   },
   {
     slug: "/real-presence",
@@ -342,6 +404,43 @@ export function findTopicCommand(input: string): TopicCommand | undefined {
   );
 }
 
+function parseTranslationIds(translationTokens: string[]): string[] | undefined {
+  if (translationTokens.length === 0) return [];
+  const normalizedTranslationTokens = translationTokens
+    .join(" ")
+    .replace(/^[/@#]+/, "")
+    .split(/[/,@#\s]+/)
+    .filter(Boolean);
+
+  if (normalizedTranslationTokens.length === 0 || normalizedTranslationTokens.length > 2) {
+    return undefined;
+  }
+
+  const translationIds: string[] = [];
+  for (const token of normalizedTranslationTokens) {
+    const translationId = resolveTranslationId(token);
+    if (!translationId) return undefined;
+    translationIds.push(translationId);
+  }
+
+  return translationIds;
+}
+
+export function parseTopicCommandTranslationIds(input: string): string[] | undefined {
+  const [, ...translationTokens] = input.trim().split(/\s+/);
+  return parseTranslationIds(translationTokens);
+}
+
+export function parseTopicCommandQuery(input: string): ParsedTopicCommand | undefined {
+  const [commandToken] = input.trim().split(/\s+/);
+  const command = findTopicCommand(commandToken);
+  if (!command) return undefined;
+  const translationIds = parseTopicCommandTranslationIds(input);
+  if (!translationIds) return undefined;
+
+  return { command, translationIds };
+}
+
 function getEditDistance(left: string, right: string): number {
   const previous = Array.from({ length: right.length + 1 }, (_, index) => index);
 
@@ -391,7 +490,7 @@ export function suggestTopicCommands(input: string, limit = 4): TopicCommand[] {
 }
 
 export function getTopicPassages(command: TopicCommand): PassageState[] {
-  return command.references.map((reference) => {
+  return command.references.map((reference, index) => {
     const [parsed] = parseSearchQuery(reference);
     if (!parsed) {
       throw new Error(`Invalid Scripture reference "${reference}" in ${command.slug}`);
@@ -405,7 +504,8 @@ export function getTopicPassages(command: TopicCommand): PassageState[] {
         : {
           start: parsed.verse,
           end: parsed.verseEnd ?? parsed.verse
-        }
+        },
+      label: command.passageLabels?.[index]
     };
   });
 }

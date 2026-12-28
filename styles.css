@@ -1120,30 +1120,22 @@ button {
   color: var(--stone-800);
 }
 
-.search-topic-references {
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--stone-500);
-}
-
-.search-topic-sources {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  padding: 0 16px 12px;
-  font-size: 13px;
-}
-
-.search-topic-sources a,
 .topic-guide-item a {
   color: var(--brand-800);
   font-weight: 600;
 }
 
-.search-topic-sources a:hover,
 .topic-guide-item a:hover {
   color: var(--brand-900);
+}
+
+.passage-label {
+  margin: 20px 20px 0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--brand-800);
 }
 
 .search-result-ref {

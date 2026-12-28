@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   findTopicCommand,
   getTopicPassages,
+  parseTopicCommandTranslationIds,
+  parseTopicCommandQuery,
   suggestTopicCommands,
   TOPIC_COMMANDS
 } from "../../features/search/topicCommands";
@@ -36,6 +38,24 @@ describe("topic commands", () => {
     expect(suggestTopicCommands("/eucharist")).toEqual([]);
   });
 
+  it("parses one or two translation shortcuts after a command", () => {
+    expect(parseTopicCommandQuery("/eucharist eng sigao")).toEqual({
+      command: TOPIC_COMMANDS.find((command) => command.slug === "/real-presence"),
+      translationIds: ["catholic_org", "sigao"]
+    });
+    expect(parseTopicCommandQuery("/holy-mass vulgate")).toEqual({
+      command: TOPIC_COMMANDS.find((command) => command.slug === "/holy-mass"),
+      translationIds: ["vulgate"]
+    });
+    expect(parseTopicCommandQuery("/holy-mass /eng sigao")?.translationIds)
+      .toEqual(["catholic_org", "sigao"]);
+    expect(parseTopicCommandQuery("/holy-mass eng sigao muling")).toBeUndefined();
+    expect(parseTopicCommandQuery("/holy-mass invalid")).toBeUndefined();
+    expect(parseTopicCommandTranslationIds("/not-a-command eng sigao"))
+      .toEqual(["catholic_org", "sigao"]);
+    expect(parseTopicCommandTranslationIds("/not-a-command invalid")).toBeUndefined();
+  });
+
   it("maps every curated Scripture reference to a reader passage", () => {
     for (const command of TOPIC_COMMANDS) {
       expect(getTopicPassages(command), command.slug).toHaveLength(command.references.length);
@@ -45,9 +65,28 @@ describe("topic commands", () => {
     if (!lordPrayer) throw new Error("Missing /pater-noster topic command");
     expect(lordPrayer.references).toEqual(["Matthew 6:9-13", "Luke 11:2-4"]);
     expect(getTopicPassages(lordPrayer)).toEqual([
-      { bookCode: "MAT", chapter: 6, verseFilter: { start: 9, end: 13 } },
-      { bookCode: "LUK", chapter: 11, verseFilter: { start: 2, end: 4 } }
+      { bookCode: "MAT", chapter: 6, verseFilter: { start: 9, end: 13 }, label: undefined },
+      { bookCode: "LUK", chapter: 11, verseFilter: { start: 2, end: 4 }, label: undefined }
     ]);
+  });
+
+  it("labels the whole Mass outline with scriptural liturgy references", () => {
+    const holyMass = TOPIC_COMMANDS.find((command) => command.slug === "/holy-mass");
+    if (!holyMass) throw new Error("Missing /holy-mass topic command");
+
+    const passages = getTopicPassages(holyMass);
+    expect(passages).toHaveLength(holyMass.references.length);
+    expect(passages).toHaveLength(holyMass.passageLabels?.length);
+    expect(passages[0]).toMatchObject({
+      bookCode: "MAT",
+      chapter: 28,
+      verseFilter: { start: 19, end: 19 },
+      label: "Sign of the Cross"
+    });
+    expect(passages[1]?.label).toBe("Greeting: “The grace of our Lord Jesus Christ”");
+    expect(passages.some((passage) => passage.bookCode === "REV" && passage.chapter === 19))
+      .toBe(true);
+    expect(passages.at(-1)?.label).toBe("Dismissal and mission");
   });
 
   it("keeps all source links on Catholic Answers", () => {

@@ -47,7 +47,6 @@ export default function App() {
     setSearch,
     searchQuery,
     searchResults,
-    topicCommandResults,
     topicCommandSuggestions,
     searchEmpty,
     searchDropdownRef,
@@ -175,55 +174,20 @@ export default function App() {
         onOpenDrawer={openDrawer}
       />
 
-      {(searchResults.length > 0 || topicCommandResults.length > 0 ||
-        topicCommandSuggestions.length > 0 || searchEmpty) && (
+      {(searchResults.length > 0 || topicCommandSuggestions.length > 0 || searchEmpty) && (
         <div ref={searchDropdownRef} className="search-dropdown">
           <div className="search-results">
             <div className="search-results-header">
               <div className="search-results-title">
                 {topicCommandSuggestions.length > 0
                   ? "Did you mean?"
-                  : `Search Results (${searchResults.length + topicCommandResults.length})`}
+                  : `Search Results (${searchResults.length})`}
               </div>
               <div className="search-results-actions">
                 <button className="search-results-clear" onClick={clearSearch} type="button">Clear</button>
                 <button className="search-results-clear" onClick={dismissSearch} type="button" aria-label="Close search results">Close</button>
               </div>
             </div>
-            {topicCommandResults.length > 0 && (
-              <div className="search-results-list search-topic-results">
-                {topicCommandResults.map((command) => (
-                  <div className="search-topic-card" key={command.slug}>
-                    <button
-                      className="search-result-item search-topic-select"
-                      onClick={() => handleSelectTopicCommand(command)}
-                      type="button"
-                    >
-                      <span className="search-result-ref">
-                        Catholic topic · <code>{command.slug}</code>
-                      </span>
-                      <span className="search-topic-title">{command.title}</span>
-                      <span className="search-result-text">{command.description}</span>
-                      <span className="search-topic-references">
-                        Scripture: {command.references.join(" · ")}
-                      </span>
-                    </button>
-                    <div className="search-topic-sources">
-                      {command.sources.map((source) => (
-                        <a
-                          href={source.url}
-                          key={source.url}
-                          rel="noopener noreferrer"
-                          target="_blank"
-                        >
-                          {source.title} (Catholic Answers)
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
             {topicCommandSuggestions.length > 0 && (
               <div className="search-results-list search-topic-results">
                 {topicCommandSuggestions.map((command) => (
