@@ -13,8 +13,6 @@ interface ChapterReaderProps {
 
 export function ChapterReader({
   chapter,
-  bookName,
-  chapterNumber,
   showHeadings,
   searchQuery,
   onFootnote,
