@@ -1,0 +1,56 @@
+{
+  "translationId": "kjv",
+  "book": "PSA",
+  "chapter": 120,
+  "verses": [
+    {
+      "verse": 1,
+      "heading": "A Song of degrees.",
+      "text": "In my distress I cried unto the LORD, and he heard me.",
+      "footnotes": []
+    },
+    {
+      "verse": 2,
+      "heading": null,
+      "text": "Deliver my soul, O LORD, from lying lips, and from a deceitful tongue.",
+      "footnotes": []
+    },
+    {
+      "verse": 3,
+      "heading": null,
+      "text": "What shall be given unto thee? or what shall be done unto thee, thou false tongue?",
+      "footnotes": [
+        "What shall be given…: or, What shall the deceitful tongue give unto thee? or, what shall is profit thee?",
+        "done: Heb. added"
+      ]
+    },
+    {
+      "verse": 4,
+      "heading": null,
+      "text": "Sharp arrows of the mighty, with coals of juniper.",
+      "footnotes": [
+        "Sharp…: or, It is as the sharp arrows of the mighty man, with coals of juniper"
+      ]
+    },
+    {
+      "verse": 5,
+      "heading": null,
+      "text": "Woe is me, that I sojourn in Mesech, that I dwell in the tents of Kedar!",
+      "footnotes": []
+    },
+    {
+      "verse": 6,
+      "heading": null,
+      "text": "My soul hath long dwelt with him that hateth peace.",
+      "footnotes": []
+    },
+    {
+      "verse": 7,
+      "heading": null,
+      "text": "I am for peace: but when I speak, they are for war.",
+      "footnotes": [
+        "for peace: or, a man of peace"
+      ]
+    }
+  ]
+}

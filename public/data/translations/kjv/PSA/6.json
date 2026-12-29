@@ -1,0 +1,72 @@
+{
+  "translationId": "kjv",
+  "book": "PSA",
+  "chapter": 6,
+  "verses": [
+    {
+      "verse": 1,
+      "heading": "To the chief Musician on Neginoth upon Sheminith, A Psalm of David.",
+      "text": "O LORD, rebuke me not in thine anger, neither chasten me in thy hot displeasure.",
+      "footnotes": [
+        "chief…: or, overseer",
+        "Sheminith: or, the eighth"
+      ]
+    },
+    {
+      "verse": 2,
+      "heading": null,
+      "text": "Have mercy upon me, O LORD; for I am weak: O LORD, heal me; for my bones are vexed.",
+      "footnotes": []
+    },
+    {
+      "verse": 3,
+      "heading": null,
+      "text": "My soul is also sore vexed: but thou, O LORD, how long?",
+      "footnotes": []
+    },
+    {
+      "verse": 4,
+      "heading": null,
+      "text": "Return, O LORD, deliver my soul: oh save me for thy mercies’ sake.",
+      "footnotes": []
+    },
+    {
+      "verse": 5,
+      "heading": null,
+      "text": "For in death there is no remembrance of thee: in the grave who shall give thee thanks?",
+      "footnotes": []
+    },
+    {
+      "verse": 6,
+      "heading": null,
+      "text": "I am weary with my groaning; all the night make I my bed to swim; I water my couch with my tears.",
+      "footnotes": [
+        "all…: or, every night"
+      ]
+    },
+    {
+      "verse": 7,
+      "heading": null,
+      "text": "Mine eye is consumed because of grief; it waxeth old because of all mine enemies.",
+      "footnotes": []
+    },
+    {
+      "verse": 8,
+      "heading": null,
+      "text": "Depart from me, all ye workers of iniquity; for the LORD hath heard the voice of my weeping.",
+      "footnotes": []
+    },
+    {
+      "verse": 9,
+      "heading": null,
+      "text": "The LORD hath heard my supplication; the LORD will receive my prayer.",
+      "footnotes": []
+    },
+    {
+      "verse": 10,
+      "heading": null,
+      "text": "Let all mine enemies be ashamed and sore vexed: let them return and be ashamed suddenly.",
+      "footnotes": []
+    }
+  ]
+}

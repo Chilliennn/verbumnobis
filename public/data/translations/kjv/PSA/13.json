@@ -1,0 +1,45 @@
+{
+  "translationId": "kjv",
+  "book": "PSA",
+  "chapter": 13,
+  "verses": [
+    {
+      "verse": 1,
+      "heading": "To the chief Musician, A Psalm of David.",
+      "text": "How long wilt thou forget me, O LORD? for ever? how long wilt thou hide thy face from me?",
+      "footnotes": [
+        "chief…: or, overseer"
+      ]
+    },
+    {
+      "verse": 2,
+      "heading": null,
+      "text": "How long shall I take counsel in my soul, having sorrow in my heart daily? how long shall mine enemy be exalted over me?",
+      "footnotes": []
+    },
+    {
+      "verse": 3,
+      "heading": null,
+      "text": "Consider and hear me, O LORD my God: lighten mine eyes, lest I sleep the sleep of death;",
+      "footnotes": []
+    },
+    {
+      "verse": 4,
+      "heading": null,
+      "text": "Lest mine enemy say, I have prevailed against him; and those that trouble me rejoice when I am moved.",
+      "footnotes": []
+    },
+    {
+      "verse": 5,
+      "heading": null,
+      "text": "But I have trusted in thy mercy; my heart shall rejoice in thy salvation.",
+      "footnotes": []
+    },
+    {
+      "verse": 6,
+      "heading": null,
+      "text": "I will sing unto the LORD, because he hath dealt bountifully with me.",
+      "footnotes": []
+    }
+  ]
+}

@@ -54,5 +54,15 @@
     "hasHeadings": false,
     "hasFootnotes": false,
     "copyright": "Public Domain"
+  },
+  {
+    "id": "kjv",
+    "name": "King James Version (with Deuterocanon)",
+    "language": "en",
+    "languageName": "English",
+    "direction": "ltr",
+    "hasHeadings": true,
+    "hasFootnotes": true,
+    "copyright": "Public Domain (outside the UK)"
   }
 ]

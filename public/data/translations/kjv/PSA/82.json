@@ -1,0 +1,61 @@
+{
+  "translationId": "kjv",
+  "book": "PSA",
+  "chapter": 82,
+  "verses": [
+    {
+      "verse": 1,
+      "heading": "A Psalm of Asaph.",
+      "text": "God standeth in the congregation of the mighty; he judgeth among the gods.",
+      "footnotes": [
+        "of Asaph: or, for Asaph"
+      ]
+    },
+    {
+      "verse": 2,
+      "heading": null,
+      "text": "How long will ye judge unjustly, and accept the persons of the wicked? Selah.",
+      "footnotes": []
+    },
+    {
+      "verse": 3,
+      "heading": null,
+      "text": "Defend the poor and fatherless: do justice to the afflicted and needy.",
+      "footnotes": [
+        "Defend: Heb. Judge"
+      ]
+    },
+    {
+      "verse": 4,
+      "heading": null,
+      "text": "Deliver the poor and needy: rid them out of the hand of the wicked.",
+      "footnotes": []
+    },
+    {
+      "verse": 5,
+      "heading": null,
+      "text": "They know not, neither will they understand; they walk on in darkness: all the foundations of the earth are out of course.",
+      "footnotes": [
+        "out…: Heb. moved"
+      ]
+    },
+    {
+      "verse": 6,
+      "heading": null,
+      "text": "I have said, Ye are gods; and all of you are children of the most High.",
+      "footnotes": []
+    },
+    {
+      "verse": 7,
+      "heading": null,
+      "text": "But ye shall die like men, and fall like one of the princes.",
+      "footnotes": []
+    },
+    {
+      "verse": 8,
+      "heading": null,
+      "text": "Arise, O God, judge the earth: for thou shalt inherit all nations.",
+      "footnotes": []
+    }
+  ]
+}

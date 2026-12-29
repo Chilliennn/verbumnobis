@@ -4,6 +4,7 @@ import type { PanelState, PassageState, ReaderState } from "../../features/reade
 
 const TRANSLATION_TO_ALIAS: Record<string, string> = {
   catholic_org: "co",
+  kjv: "kj",
   sigao: "sg",
   shinkyo: "sk",
   vulgate: "vg",

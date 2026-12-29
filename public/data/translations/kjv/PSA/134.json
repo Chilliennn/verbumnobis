@@ -1,0 +1,27 @@
+{
+  "translationId": "kjv",
+  "book": "PSA",
+  "chapter": 134,
+  "verses": [
+    {
+      "verse": 1,
+      "heading": "A Song of degrees.",
+      "text": "Behold, bless ye the LORD, all ye servants of the LORD, which by night stand in the house of the LORD.",
+      "footnotes": []
+    },
+    {
+      "verse": 2,
+      "heading": null,
+      "text": "Lift up your hands in the sanctuary, and bless the LORD.",
+      "footnotes": [
+        "the sanctuary: or, holiness"
+      ]
+    },
+    {
+      "verse": 3,
+      "heading": null,
+      "text": "The LORD that made heaven and earth bless thee out of Zion.",
+      "footnotes": []
+    }
+  ]
+}

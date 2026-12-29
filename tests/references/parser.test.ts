@@ -84,6 +84,16 @@ describe("extractLanguageModifiers", () => {
     expect(result.reference).toBe("John 3:16");
   });
 
+  it("extracts the KJV tag and leaves the English default on the New Jerusalem Bible", () => {
+    expect(extractLanguageModifiers("John 3:16 @kjv").translationId).toBe("kjv");
+    expect(extractLanguageModifiers("John 3:16 @eng").translationId).toBe("catholic_org");
+    expect(extractLanguageModifiers("John 3:16 /kjv eng")).toEqual({
+      reference: "John 3:16",
+      translationId: "kjv",
+      rightTranslationId: "catholic_org"
+    });
+  });
+
   it.each(["chi", "zh", "chinese"])("does not resolve generic Chinese alias %s", (alias) => {
     expect(extractLanguageModifiers(`John 3:16 @${alias}`)).toEqual({
       reference: `John 3:16 @${alias}`,

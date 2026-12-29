@@ -1,0 +1,291 @@
+{
+  "translationId": "kjv",
+  "book": "PSA",
+  "chapter": 105,
+  "verses": [
+    {
+      "verse": 1,
+      "heading": null,
+      "text": "O give thanks unto the LORD; call upon his name: make known his deeds among the people.",
+      "footnotes": []
+    },
+    {
+      "verse": 2,
+      "heading": null,
+      "text": "Sing unto him, sing psalms unto him: talk ye of all his wondrous works.",
+      "footnotes": []
+    },
+    {
+      "verse": 3,
+      "heading": null,
+      "text": "Glory ye in his holy name: let the heart of them rejoice that seek the LORD.",
+      "footnotes": []
+    },
+    {
+      "verse": 4,
+      "heading": null,
+      "text": "Seek the LORD, and his strength: seek his face evermore.",
+      "footnotes": []
+    },
+    {
+      "verse": 5,
+      "heading": null,
+      "text": "Remember his marvellous works that he hath done; his wonders, and the judgments of his mouth;",
+      "footnotes": []
+    },
+    {
+      "verse": 6,
+      "heading": null,
+      "text": "O ye seed of Abraham his servant, ye children of Jacob his chosen.",
+      "footnotes": []
+    },
+    {
+      "verse": 7,
+      "heading": null,
+      "text": "He is the LORD our God: his judgments are in all the earth.",
+      "footnotes": []
+    },
+    {
+      "verse": 8,
+      "heading": null,
+      "text": "He hath remembered his covenant for ever, the word which he commanded to a thousand generations.",
+      "footnotes": []
+    },
+    {
+      "verse": 9,
+      "heading": null,
+      "text": "Which covenant he made with Abraham, and his oath unto Isaac;",
+      "footnotes": []
+    },
+    {
+      "verse": 10,
+      "heading": null,
+      "text": "And confirmed the same unto Jacob for a law, and to Israel for an everlasting covenant:",
+      "footnotes": []
+    },
+    {
+      "verse": 11,
+      "heading": null,
+      "text": "Saying, Unto thee will I give the land of Canaan, the lot of your inheritance:",
+      "footnotes": [
+        "lot: Heb. cord"
+      ]
+    },
+    {
+      "verse": 12,
+      "heading": null,
+      "text": "When they were but a few men in number; yea, very few, and strangers in it.",
+      "footnotes": []
+    },
+    {
+      "verse": 13,
+      "heading": null,
+      "text": "When they went from one nation to another, from one kingdom to another people;",
+      "footnotes": []
+    },
+    {
+      "verse": 14,
+      "heading": null,
+      "text": "He suffered no man to do them wrong: yea, he reproved kings for their sakes;",
+      "footnotes": []
+    },
+    {
+      "verse": 15,
+      "heading": null,
+      "text": "Saying, Touch not mine anointed, and do my prophets no harm.",
+      "footnotes": []
+    },
+    {
+      "verse": 16,
+      "heading": null,
+      "text": "Moreover he called for a famine upon the land: he brake the whole staff of bread.",
+      "footnotes": []
+    },
+    {
+      "verse": 17,
+      "heading": null,
+      "text": "He sent a man before them, even Joseph, who was sold for a servant:",
+      "footnotes": []
+    },
+    {
+      "verse": 18,
+      "heading": null,
+      "text": "Whose feet they hurt with fetters: he was laid in iron:",
+      "footnotes": [
+        "he…: Heb. his soul came into iron"
+      ]
+    },
+    {
+      "verse": 19,
+      "heading": null,
+      "text": "Until the time that his word came: the word of the LORD tried him.",
+      "footnotes": []
+    },
+    {
+      "verse": 20,
+      "heading": null,
+      "text": "The king sent and loosed him; even the ruler of the people, and let him go free.",
+      "footnotes": []
+    },
+    {
+      "verse": 21,
+      "heading": null,
+      "text": "He made him lord of his house, and ruler of all his substance:",
+      "footnotes": [
+        "substance: Heb. possession"
+      ]
+    },
+    {
+      "verse": 22,
+      "heading": null,
+      "text": "To bind his princes at his pleasure; and teach his senators wisdom.",
+      "footnotes": []
+    },
+    {
+      "verse": 23,
+      "heading": null,
+      "text": "Israel also came into Egypt; and Jacob sojourned in the land of Ham.",
+      "footnotes": []
+    },
+    {
+      "verse": 24,
+      "heading": null,
+      "text": "And he increased his people greatly; and made them stronger than their enemies.",
+      "footnotes": []
+    },
+    {
+      "verse": 25,
+      "heading": null,
+      "text": "He turned their heart to hate his people, to deal subtilly with his servants.",
+      "footnotes": []
+    },
+    {
+      "verse": 26,
+      "heading": null,
+      "text": "He sent Moses his servant; and Aaron whom he had chosen.",
+      "footnotes": []
+    },
+    {
+      "verse": 27,
+      "heading": null,
+      "text": "They shewed his signs among them, and wonders in the land of Ham.",
+      "footnotes": [
+        "his…: Heb. words of his signs"
+      ]
+    },
+    {
+      "verse": 28,
+      "heading": null,
+      "text": "He sent darkness, and made it dark; and they rebelled not against his word.",
+      "footnotes": []
+    },
+    {
+      "verse": 29,
+      "heading": null,
+      "text": "He turned their waters into blood, and slew their fish.",
+      "footnotes": []
+    },
+    {
+      "verse": 30,
+      "heading": null,
+      "text": "Their land brought forth frogs in abundance, in the chambers of their kings.",
+      "footnotes": []
+    },
+    {
+      "verse": 31,
+      "heading": null,
+      "text": "He spake, and there came divers sorts of flies, and lice in all their coasts.",
+      "footnotes": []
+    },
+    {
+      "verse": 32,
+      "heading": null,
+      "text": "He gave them hail for rain, and flaming fire in their land.",
+      "footnotes": [
+        "them…: Heb. their rain hail"
+      ]
+    },
+    {
+      "verse": 33,
+      "heading": null,
+      "text": "He smote their vines also and their fig trees; and brake the trees of their coasts.",
+      "footnotes": []
+    },
+    {
+      "verse": 34,
+      "heading": null,
+      "text": "He spake, and the locusts came, and caterpillers, and that without number,",
+      "footnotes": []
+    },
+    {
+      "verse": 35,
+      "heading": null,
+      "text": "And did eat up all the herbs in their land, and devoured the fruit of their ground.",
+      "footnotes": []
+    },
+    {
+      "verse": 36,
+      "heading": null,
+      "text": "He smote also all the firstborn in their land, the chief of all their strength.",
+      "footnotes": []
+    },
+    {
+      "verse": 37,
+      "heading": null,
+      "text": "He brought them forth also with silver and gold: and there was not one feeble person among their tribes.",
+      "footnotes": []
+    },
+    {
+      "verse": 38,
+      "heading": null,
+      "text": "Egypt was glad when they departed: for the fear of them fell upon them.",
+      "footnotes": []
+    },
+    {
+      "verse": 39,
+      "heading": null,
+      "text": "He spread a cloud for a covering; and fire to give light in the night.",
+      "footnotes": []
+    },
+    {
+      "verse": 40,
+      "heading": null,
+      "text": "The people asked, and he brought quails, and satisfied them with the bread of heaven.",
+      "footnotes": []
+    },
+    {
+      "verse": 41,
+      "heading": null,
+      "text": "He opened the rock, and the waters gushed out; they ran in the dry places like a river.",
+      "footnotes": []
+    },
+    {
+      "verse": 42,
+      "heading": null,
+      "text": "For he remembered his holy promise, and Abraham his servant.",
+      "footnotes": []
+    },
+    {
+      "verse": 43,
+      "heading": null,
+      "text": "And he brought forth his people with joy, and his chosen with gladness:",
+      "footnotes": [
+        "gladness: Heb. singing"
+      ]
+    },
+    {
+      "verse": 44,
+      "heading": null,
+      "text": "And gave them the lands of the heathen: and they inherited the labour of the people;",
+      "footnotes": []
+    },
+    {
+      "verse": 45,
+      "heading": null,
+      "text": "That they might observe his statutes, and keep his laws. Praise ye the LORD.",
+      "footnotes": [
+        "Praise…: Heb. Hallelujah"
+      ]
+    }
+  ]
+}

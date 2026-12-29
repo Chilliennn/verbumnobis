@@ -9,7 +9,7 @@ A modern, responsive Catholic Bible reader built for parallel study across multi
 ### For Readers
 - **Parallel Two-Panel Reading** — Compare any two translations side-by-side with synchronized scrolling
 - **Passage Picker** — Navigate by book, chapter, and verse with intuitive dropdowns
-- **Translation Selector** — Switch between 4 Catholic translations instantly
+- **Translation Selector** — Switch between translations instantly
 - **Search & Reference Input** — Jump to any verse using natural language (e.g., "John 3:16", "Psalm 23")
 - **Full-Text Search** — Search translations in a Web Worker, with the selected translation prioritized and results shown as each translation finishes
 - **Catholic Topic Commands** — Search commands such as `/holy-mass`, `/eucharist`, or `/our-father` to open curated Scripture passages in both reader panels; the search guide lists all topics, Catholic Answers sources, and suggestions for mistyped commands
@@ -34,6 +34,7 @@ A modern, responsive Catholic Bible reader built for parallel study across multi
 | Code | Translation | Language | Books | Notes |
 |------|-------------|----------|-------|-------|
 | `catholic_org` | **New Jerusalem Bible** | English | 73 (full Catholic canon) | Modern English, literary quality |
+| `kjv` | **King James Version (with Deuterocanon)** | English | 73 | 1769 text, public domain outside the UK; some chapters and verses renumbered to match the other translations |
 | `sigao` | **思高圣经 (Studium Biblicum)** | Chinese (Simplified) | 73 | Standard Chinese Catholic translation |
 | `muling` | **牧灵圣经 (Muling Bible)** | Chinese (Simplified) | 73 | Separate translation from 万有真原 |
 | `shinkyo` | **新共同訳 (Shinkyōdōyaku)** | Japanese | 73 | Ecumenical Japanese translation |
@@ -252,6 +253,7 @@ The MIT License **strictly applies only to the software application code**. It d
 
 ### Scripture Translations
 - **Biblia Sacra Vulgata (Latin)**: Clementine Vulgate (1592 edition). Sourced via Sacred-Texts. Public Domain.
+- **King James Version with Deuterocanon (English)**: 1769 text, courtesy of [eBible.org](https://ebible.org/find/details.php?id=eng-kjv) and the CrossWire Bible Society. Public domain outside the United Kingdom, where printing rights are held under Crown letters patent. Some chapters and verses are renumbered to line up with the other translations.
 - **New Jerusalem Bible (English)**: Text © 1985 by Darton, Longman & Todd Ltd and Doubleday, a division of Penguin Random House LLC. Displayed for comparative theological analysis and personal devotion.
 - **思高圣经 (Studium Biblicum Chinese)**: 中文译本版权归属于 **香港方济会思高圣经学会** (Studium Biblicum Franciscanum, Hong Kong, 1968). 供天主教教友、慕道班及学者研读比对之用。
 - **牧灵圣经 (Muling Chinese)**: Source text served by 万有真原; included with permission from the rights holder.

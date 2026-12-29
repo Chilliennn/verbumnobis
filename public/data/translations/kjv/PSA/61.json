@@ -1,0 +1,60 @@
+{
+  "translationId": "kjv",
+  "book": "PSA",
+  "chapter": 61,
+  "verses": [
+    {
+      "verse": 1,
+      "heading": "To the chief Musician upon Neginah, A Psalm of David.",
+      "text": "Hear my cry, O God; attend unto my prayer.",
+      "footnotes": []
+    },
+    {
+      "verse": 2,
+      "heading": null,
+      "text": "From the end of the earth will I cry unto thee, when my heart is overwhelmed: lead me to the rock that is higher than I.",
+      "footnotes": []
+    },
+    {
+      "verse": 3,
+      "heading": null,
+      "text": "For thou hast been a shelter for me, and a strong tower from the enemy.",
+      "footnotes": []
+    },
+    {
+      "verse": 4,
+      "heading": null,
+      "text": "I will abide in thy tabernacle for ever: I will trust in the covert of thy wings. Selah.",
+      "footnotes": [
+        "trust: or, make my refuge"
+      ]
+    },
+    {
+      "verse": 5,
+      "heading": null,
+      "text": "For thou, O God, hast heard my vows: thou hast given me the heritage of those that fear thy name.",
+      "footnotes": []
+    },
+    {
+      "verse": 6,
+      "heading": null,
+      "text": "Thou wilt prolong the king’s life: and his years as many generations.",
+      "footnotes": [
+        "Thou…: Heb. Thou shalt add days to the days of the king",
+        "as…: Heb. as generation and generation"
+      ]
+    },
+    {
+      "verse": 7,
+      "heading": null,
+      "text": "He shall abide before God for ever: O prepare mercy and truth, which may preserve him.",
+      "footnotes": []
+    },
+    {
+      "verse": 8,
+      "heading": null,
+      "text": "So will I sing praise unto thy name for ever, that I may daily perform my vows.",
+      "footnotes": []
+    }
+  ]
+}

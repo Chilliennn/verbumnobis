@@ -6,6 +6,7 @@ import { searchIndex, type SearchIndex } from "../features/search/searchIndex";
 const indexRoot = "public/data/search";
 const translationIds = [
   "catholic_org",
+  "kjv",
   "sigao",
   "muling",
   "shinkyo",

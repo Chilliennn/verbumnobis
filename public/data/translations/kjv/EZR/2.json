@@ -1,0 +1,463 @@
+{
+  "translationId": "kjv",
+  "book": "EZR",
+  "chapter": 2,
+  "verses": [
+    {
+      "verse": 1,
+      "heading": null,
+      "text": "Now these are the children of the province that went up out of the captivity, of those which had been carried away, whom Nebuchadnezzar the king of Babylon had carried away unto Babylon, and came again unto Jerusalem and Judah, every one unto his city;",
+      "footnotes": []
+    },
+    {
+      "verse": 2,
+      "heading": null,
+      "text": "Which came with Zerubbabel: Jeshua, Nehemiah, Seraiah, Reelaiah, Mordecai, Bilshan, Mispar, Bigvai, Rehum, Baanah. The number of the men of the people of Israel:",
+      "footnotes": [
+        "Seraiah: also called, Azariah",
+        "Reelaiah: or, Raamiah",
+        "Mispar: or, Mispereth",
+        "Rehum: or, Nehum"
+      ]
+    },
+    {
+      "verse": 3,
+      "heading": null,
+      "text": "The children of Parosh, two thousand an hundred seventy and two.",
+      "footnotes": []
+    },
+    {
+      "verse": 4,
+      "heading": null,
+      "text": "The children of Shephatiah, three hundred seventy and two.",
+      "footnotes": []
+    },
+    {
+      "verse": 5,
+      "heading": null,
+      "text": "The children of Arah, seven hundred seventy and five.",
+      "footnotes": []
+    },
+    {
+      "verse": 6,
+      "heading": null,
+      "text": "The children of Pahath-moab, of the children of Jeshua and Joab, two thousand eight hundred and twelve.",
+      "footnotes": []
+    },
+    {
+      "verse": 7,
+      "heading": null,
+      "text": "The children of Elam, a thousand two hundred fifty and four.",
+      "footnotes": []
+    },
+    {
+      "verse": 8,
+      "heading": null,
+      "text": "The children of Zattu, nine hundred forty and five.",
+      "footnotes": []
+    },
+    {
+      "verse": 9,
+      "heading": null,
+      "text": "The children of Zaccai, seven hundred and threescore.",
+      "footnotes": []
+    },
+    {
+      "verse": 10,
+      "heading": null,
+      "text": "The children of Bani, six hundred forty and two.",
+      "footnotes": [
+        "Bani: also called, Binnui"
+      ]
+    },
+    {
+      "verse": 11,
+      "heading": null,
+      "text": "The children of Bebai, six hundred twenty and three.",
+      "footnotes": []
+    },
+    {
+      "verse": 12,
+      "heading": null,
+      "text": "The children of Azgad, a thousand two hundred twenty and two.",
+      "footnotes": []
+    },
+    {
+      "verse": 13,
+      "heading": null,
+      "text": "The children of Adonikam, six hundred sixty and six.",
+      "footnotes": []
+    },
+    {
+      "verse": 14,
+      "heading": null,
+      "text": "The children of Bigvai, two thousand fifty and six.",
+      "footnotes": []
+    },
+    {
+      "verse": 15,
+      "heading": null,
+      "text": "The children of Adin, four hundred fifty and four.",
+      "footnotes": []
+    },
+    {
+      "verse": 16,
+      "heading": null,
+      "text": "The children of Ater of Hezekiah, ninety and eight.",
+      "footnotes": []
+    },
+    {
+      "verse": 17,
+      "heading": null,
+      "text": "The children of Bezai, three hundred twenty and three.",
+      "footnotes": []
+    },
+    {
+      "verse": 18,
+      "heading": null,
+      "text": "The children of Jorah, an hundred and twelve.",
+      "footnotes": [
+        "Jorah: also called, Hariph"
+      ]
+    },
+    {
+      "verse": 19,
+      "heading": null,
+      "text": "The children of Hashum, two hundred twenty and three.",
+      "footnotes": []
+    },
+    {
+      "verse": 20,
+      "heading": null,
+      "text": "The children of Gibbar, ninety and five.",
+      "footnotes": [
+        "Gibbar: also called, Gibeon"
+      ]
+    },
+    {
+      "verse": 21,
+      "heading": null,
+      "text": "The children of Beth-lehem, an hundred twenty and three.",
+      "footnotes": []
+    },
+    {
+      "verse": 22,
+      "heading": null,
+      "text": "The men of Netophah, fifty and six.",
+      "footnotes": []
+    },
+    {
+      "verse": 23,
+      "heading": null,
+      "text": "The men of Anathoth, an hundred twenty and eight.",
+      "footnotes": []
+    },
+    {
+      "verse": 24,
+      "heading": null,
+      "text": "The children of Azmaveth, forty and two.",
+      "footnotes": [
+        "Azmaveth: also called, Beth-azmaveth"
+      ]
+    },
+    {
+      "verse": 25,
+      "heading": null,
+      "text": "The children of Kirjath-arim, Chephirah, and Beeroth, seven hundred and forty and three.",
+      "footnotes": []
+    },
+    {
+      "verse": 26,
+      "heading": null,
+      "text": "The children of Ramah and Gaba, six hundred twenty and one.",
+      "footnotes": []
+    },
+    {
+      "verse": 27,
+      "heading": null,
+      "text": "The men of Michmas, an hundred twenty and two.",
+      "footnotes": []
+    },
+    {
+      "verse": 28,
+      "heading": null,
+      "text": "The men of Beth-el and Ai, two hundred twenty and three.",
+      "footnotes": []
+    },
+    {
+      "verse": 29,
+      "heading": null,
+      "text": "The children of Nebo, fifty and two.",
+      "footnotes": []
+    },
+    {
+      "verse": 30,
+      "heading": null,
+      "text": "The children of Magbish, an hundred fifty and six.",
+      "footnotes": []
+    },
+    {
+      "verse": 31,
+      "heading": null,
+      "text": "The children of the other Elam, a thousand two hundred fifty and four.",
+      "footnotes": []
+    },
+    {
+      "verse": 32,
+      "heading": null,
+      "text": "The children of Harim, three hundred and twenty.",
+      "footnotes": []
+    },
+    {
+      "verse": 33,
+      "heading": null,
+      "text": "The children of Lod, Hadid, and Ono, seven hundred twenty and five.",
+      "footnotes": [
+        "Hadid: or, Harid, as it is in some copies"
+      ]
+    },
+    {
+      "verse": 34,
+      "heading": null,
+      "text": "The children of Jericho, three hundred forty and five.",
+      "footnotes": []
+    },
+    {
+      "verse": 35,
+      "heading": null,
+      "text": "The children of Senaah, three thousand and six hundred and thirty.",
+      "footnotes": []
+    },
+    {
+      "verse": 36,
+      "heading": null,
+      "text": "The priests: the children of Jedaiah, of the house of Jeshua, nine hundred seventy and three.",
+      "footnotes": []
+    },
+    {
+      "verse": 37,
+      "heading": null,
+      "text": "The children of Immer, a thousand fifty and two.",
+      "footnotes": []
+    },
+    {
+      "verse": 38,
+      "heading": null,
+      "text": "The children of Pashur, a thousand two hundred forty and seven.",
+      "footnotes": []
+    },
+    {
+      "verse": 39,
+      "heading": null,
+      "text": "The children of Harim, a thousand and seventeen.",
+      "footnotes": []
+    },
+    {
+      "verse": 40,
+      "heading": null,
+      "text": "The Levites: the children of Jeshua and Kadmiel, of the children of Hodaviah, seventy and four.",
+      "footnotes": [
+        "Hodaviah: also called, Judah or Hodevah"
+      ]
+    },
+    {
+      "verse": 41,
+      "heading": null,
+      "text": "The singers: the children of Asaph, an hundred twenty and eight.",
+      "footnotes": []
+    },
+    {
+      "verse": 42,
+      "heading": null,
+      "text": "The children of the porters: the children of Shallum, the children of Ater, the children of Talmon, the children of Akkub, the children of Hatita, the children of Shobai, in all an hundred thirty and nine.",
+      "footnotes": []
+    },
+    {
+      "verse": 43,
+      "heading": null,
+      "text": "The Nethinims: the children of Ziha, the children of Hasupha, the children of Tabbaoth,",
+      "footnotes": []
+    },
+    {
+      "verse": 44,
+      "heading": null,
+      "text": "The children of Keros, the children of Siaha, the children of Padon,",
+      "footnotes": [
+        "Siaha: also called, Sia"
+      ]
+    },
+    {
+      "verse": 45,
+      "heading": null,
+      "text": "The children of Lebanah, the children of Hagabah, the children of Akkub,",
+      "footnotes": []
+    },
+    {
+      "verse": 46,
+      "heading": null,
+      "text": "The children of Hagab, the children of Shalmai, the children of Hanan,",
+      "footnotes": [
+        "Shalmai: also called, Shamlai"
+      ]
+    },
+    {
+      "verse": 47,
+      "heading": null,
+      "text": "The children of Giddel, the children of Gahar, the children of Reaiah,",
+      "footnotes": []
+    },
+    {
+      "verse": 48,
+      "heading": null,
+      "text": "The children of Rezin, the children of Nekoda, the children of Gazzam,",
+      "footnotes": []
+    },
+    {
+      "verse": 49,
+      "heading": null,
+      "text": "The children of Uzza, the children of Paseah, the children of Besai,",
+      "footnotes": []
+    },
+    {
+      "verse": 50,
+      "heading": null,
+      "text": "The children of Asnah, the children of Mehunim, the children of Nephusim,",
+      "footnotes": [
+        "Nephusim: also called, Nephishesim"
+      ]
+    },
+    {
+      "verse": 51,
+      "heading": null,
+      "text": "The children of Bakbuk, the children of Hakupha, the children of Harhur,",
+      "footnotes": []
+    },
+    {
+      "verse": 52,
+      "heading": null,
+      "text": "The children of Bazluth, the children of Mehida, the children of Harsha,",
+      "footnotes": [
+        "Bazluth: also called, Bazlith"
+      ]
+    },
+    {
+      "verse": 53,
+      "heading": null,
+      "text": "The children of Barkos, the children of Sisera, the children of Thamah,",
+      "footnotes": []
+    },
+    {
+      "verse": 54,
+      "heading": null,
+      "text": "The children of Neziah, the children of Hatipha.",
+      "footnotes": []
+    },
+    {
+      "verse": 55,
+      "heading": null,
+      "text": "The children of Solomon’s servants: the children of Sotai, the children of Sophereth, the children of Peruda,",
+      "footnotes": [
+        "Peruda: also called, Perida"
+      ]
+    },
+    {
+      "verse": 56,
+      "heading": null,
+      "text": "The children of Jaalah, the children of Darkon, the children of Giddel,",
+      "footnotes": []
+    },
+    {
+      "verse": 57,
+      "heading": null,
+      "text": "The children of Shephatiah, the children of Hattil, the children of Pochereth of Zebaim, the children of Ami.",
+      "footnotes": [
+        "Ami: also called, Amon"
+      ]
+    },
+    {
+      "verse": 58,
+      "heading": null,
+      "text": "All the Nethinims, and the children of Solomon’s servants, were three hundred ninety and two.",
+      "footnotes": []
+    },
+    {
+      "verse": 59,
+      "heading": null,
+      "text": "And these were they which went up from Tel-melah, Tel-harsa, Cherub, Addan, and Immer: but they could not shew their father’s house, and their seed, whether they were of Israel:",
+      "footnotes": [
+        "Addan: also called, Addon",
+        "seed: or, pedigree"
+      ]
+    },
+    {
+      "verse": 60,
+      "heading": null,
+      "text": "The children of Delaiah, the children of Tobiah, the children of Nekoda, six hundred fifty and two.",
+      "footnotes": []
+    },
+    {
+      "verse": 61,
+      "heading": null,
+      "text": "And of the children of the priests: the children of Habaiah, the children of Koz, the children of Barzillai; which took a wife of the daughters of Barzillai the Gileadite, and was called after their name:",
+      "footnotes": []
+    },
+    {
+      "verse": 62,
+      "heading": null,
+      "text": "These sought their register among those that were reckoned by genealogy, but they were not found: therefore were they, as polluted, put from the priesthood.",
+      "footnotes": [
+        "were they…: Heb. they were polluted from the priesthood"
+      ]
+    },
+    {
+      "verse": 63,
+      "heading": null,
+      "text": "And the Tirshatha said unto them, that they should not eat of the most holy things, till there stood up a priest with Urim and with Thummim.",
+      "footnotes": [
+        "Tirshatha: or, governor"
+      ]
+    },
+    {
+      "verse": 64,
+      "heading": null,
+      "text": "The whole congregation together was forty and two thousand three hundred and threescore,",
+      "footnotes": []
+    },
+    {
+      "verse": 65,
+      "heading": null,
+      "text": "Beside their servants and their maids, of whom there were seven thousand three hundred thirty and seven: and there were among them two hundred singing men and singing women.",
+      "footnotes": []
+    },
+    {
+      "verse": 66,
+      "heading": null,
+      "text": "Their horses were seven hundred thirty and six; their mules, two hundred forty and five;",
+      "footnotes": []
+    },
+    {
+      "verse": 67,
+      "heading": null,
+      "text": "Their camels, four hundred thirty and five; their asses, six thousand seven hundred and twenty.",
+      "footnotes": []
+    },
+    {
+      "verse": 68,
+      "heading": null,
+      "text": "And some of the chief of the fathers, when they came to the house of the LORD which is at Jerusalem, offered freely for the house of God to set it up in his place:",
+      "footnotes": []
+    },
+    {
+      "verse": 69,
+      "heading": null,
+      "text": "They gave after their ability unto the treasure of the work threescore and one thousand drams of gold, and five thousand pound of silver, and one hundred priests’ garments.",
+      "footnotes": []
+    },
+    {
+      "verse": 70,
+      "heading": null,
+      "text": "So the priests, and the Levites, and some of the people, and the singers, and the porters, and the Nethinims, dwelt in their cities, and all Israel in their cities.",
+      "footnotes": []
+    }
+  ]
+}
