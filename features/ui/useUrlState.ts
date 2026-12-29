@@ -24,6 +24,10 @@ const BOOK_CHAPTERS = new Map<string, number>(
   canon.map((book) => [book.code, book.chapters])
 );
 
+const LANDING_TITLE = "VerbumNobis | Catholic Bible Reader & Parallel Scripture Study";
+const LANDING_DESCRIPTION =
+  "Read and compare the complete 73-book Catholic Bible in English, Chinese, Japanese, and Latin with VerbumNobis, a free parallel Bible reader.";
+
 const PASSAGE_RE = /^([A-Za-z0-9]{3})\.(\d+)(?:\.(\d+)(?:-(\d+))?)?$/;
 const MAX_VERSE_NUMBER = 200;
 
@@ -219,4 +223,40 @@ export function updateUrl(state: ReaderState) {
     "",
     `${window.location.pathname}?${params.toString()}`
   );
+}
+
+export function updatePageMetadata(state: ReaderState, readerIsOpen: boolean) {
+  if (!readerIsOpen) {
+    document.title = LANDING_TITLE;
+    const description = document.querySelector<HTMLMetaElement>(
+      'meta[name="description"]'
+    );
+    if (description) {
+      description.content = LANDING_DESCRIPTION;
+    }
+    return;
+  }
+
+  const passage = state.left;
+  const bookName =
+    canon.find((book) => book.code === passage.bookCode)?.name ?? passage.bookCode;
+  const verseRange = passage.verseFilter
+    ? passage.verseFilter.start === passage.verseFilter.end
+      ? `:${passage.verseFilter.start}`
+      : `:${passage.verseFilter.start}-${passage.verseFilter.end}`
+    : "";
+  const translationName =
+    translations.find((translation) => translation.id === passage.translationId)?.name ??
+    passage.translationId;
+  const reference = `${bookName} ${passage.chapter}${verseRange}`;
+  document.title = `${reference} | ${translationName} | VerbumNobis`;
+
+  const description = document.querySelector<HTMLMetaElement>(
+    'meta[name="description"]'
+  );
+  if (description) {
+    description.content =
+      `Read ${reference} in ${translationName} with VerbumNobis, a free Catholic Bible reader. ` +
+      "Compare Scripture across English, Chinese, Japanese, and Latin.";
+  }
 }

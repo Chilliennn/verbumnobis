@@ -669,5 +669,5 @@ export default defineConfig({
     port: 5173,
     host: "localhost"
   },
-  base: "/verbumnobis/",
+  base: process.env.VERCEL ? "/" : "/verbumnobis/",
 });

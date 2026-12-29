@@ -1,4 +1,13 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chilliennn.github.io/verbumnobis/sitemap.xml
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://verbumnobis.vercel.app/sitemap.xml

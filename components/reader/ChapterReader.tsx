@@ -3,6 +3,8 @@ import { Verse } from "./Verse";
 
 interface ChapterReaderProps {
   chapter: Chapter | null;
+  bookName: string;
+  chapterNumber: number;
   showHeadings: boolean;
   searchQuery?: string;
   onFootnote: (text: string) => void;
@@ -11,6 +13,8 @@ interface ChapterReaderProps {
 
 export function ChapterReader({
   chapter,
+  bookName,
+  chapterNumber,
   showHeadings,
   searchQuery,
   onFootnote,
@@ -18,9 +22,12 @@ export function ChapterReader({
 }: ChapterReaderProps) {
   if (!chapter) {
     return (
-      <div className="empty-chapter">
-        This chapter is not available in this translation.
-      </div>
+      <article className="chapter-reader">
+        <h1 className="chapter-reader-title">{bookName} {chapterNumber}</h1>
+        <p className="empty-chapter">
+          This chapter is not available in this translation yet.
+        </p>
+      </article>
     );
   }
 
@@ -43,6 +50,7 @@ export function ChapterReader({
 
   return (
     <article className="chapter-reader">
+      <h1 className="chapter-reader-title">{bookName} {chapterNumber}</h1>
       {query && (
         <div className="search-result">
           <strong>{verses.length}</strong> matching verse

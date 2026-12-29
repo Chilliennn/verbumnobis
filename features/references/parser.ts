@@ -137,19 +137,16 @@ export function resolveBookCode(input: string): string | null {
 
 export function resolveTranslationId(token: string): string | undefined {
   const lower = token.toLowerCase().trim();
-  if (["sigao", "思高"].includes(lower)) {
+  if (["sigao", "思高", "sg"].includes(lower)) {
     return "sigao";
   }
-  if (["muling", "牧灵圣经"].includes(lower)) {
+  if (["muling", "牧灵圣经", "ml", "mlb", "牧灵"].includes(lower)) {
     return "muling";
   }
   if (["catholic", "catholic_org", "en", "eng", "english"].includes(lower)) {
     return "catholic_org";
   }
-  if (lower === "kjv") {
-    return "kjv";
-  }
-  if (["shinkyo", "ja", "jap", "jpn", "japanese", "新共同訳"].includes(lower)) {
+  if (["shinkyo", "ja", "jap", "jpn", "japanese", "新共同訳", "jp"].includes(lower)) {
     return "shinkyo";
   }
   if (["vulgate", "la", "lat", "latin"].includes(lower)) {

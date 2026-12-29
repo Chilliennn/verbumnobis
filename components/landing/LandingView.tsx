@@ -11,7 +11,10 @@ export function LandingView({ onReadScripture, onSelectCitation }: LandingViewPr
   return (
     <div className="landing-view">
       <HeroSection onReadScripture={onReadScripture} />
-      <WidgetsSection onSelectCitation={onSelectCitation} />
+      <WidgetsSection
+        onSelectCitation={onSelectCitation}
+        onReadScripture={onReadScripture}
+      />
     </div>
   );
 }
