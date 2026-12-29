@@ -1,0 +1,355 @@
+{
+  "translationId": "kjv",
+  "book": "1CH",
+  "chapter": 1,
+  "verses": [
+    {
+      "verse": 1,
+      "heading": null,
+      "text": "Adam, Sheth, Enosh,",
+      "footnotes": []
+    },
+    {
+      "verse": 2,
+      "heading": null,
+      "text": "Kenan, Mahalaleel, Jered,",
+      "footnotes": []
+    },
+    {
+      "verse": 3,
+      "heading": null,
+      "text": "Henoch, Methuselah, Lamech,",
+      "footnotes": []
+    },
+    {
+      "verse": 4,
+      "heading": null,
+      "text": "Noah, Shem, Ham, and Japheth.",
+      "footnotes": []
+    },
+    {
+      "verse": 5,
+      "heading": null,
+      "text": "The sons of Japheth; Gomer, and Magog, and Madai, and Javan, and Tubal, and Meshech, and Tiras.",
+      "footnotes": []
+    },
+    {
+      "verse": 6,
+      "heading": null,
+      "text": "And the sons of Gomer; Ashchenaz, and Riphath, and Togarmah.",
+      "footnotes": [
+        "Riphath: or, Diphath as it is in some copies"
+      ]
+    },
+    {
+      "verse": 7,
+      "heading": null,
+      "text": "And the sons of Javan; Elishah, and Tarshish, Kittim, and Dodanim.",
+      "footnotes": [
+        "Dodanim: or, Rodanim, according to some copies"
+      ]
+    },
+    {
+      "verse": 8,
+      "heading": null,
+      "text": "The sons of Ham; Cush, and Mizraim, Put, and Canaan.",
+      "footnotes": []
+    },
+    {
+      "verse": 9,
+      "heading": null,
+      "text": "And the sons of Cush; Seba, and Havilah, and Sabta, and Raamah, and Sabtecha. And the sons of Raamah; Sheba, and Dedan.",
+      "footnotes": []
+    },
+    {
+      "verse": 10,
+      "heading": null,
+      "text": "And Cush begat Nimrod: he began to be mighty upon the earth.",
+      "footnotes": []
+    },
+    {
+      "verse": 11,
+      "heading": null,
+      "text": "And Mizraim begat Ludim, and Anamim, and Lehabim, and Naphtuhim,",
+      "footnotes": []
+    },
+    {
+      "verse": 12,
+      "heading": null,
+      "text": "And Pathrusim, and Casluhim, (of whom came the Philistines,) and Caphthorim.",
+      "footnotes": []
+    },
+    {
+      "verse": 13,
+      "heading": null,
+      "text": "And Canaan begat Zidon his firstborn, and Heth,",
+      "footnotes": []
+    },
+    {
+      "verse": 14,
+      "heading": null,
+      "text": "The Jebusite also, and the Amorite, and the Girgashite,",
+      "footnotes": []
+    },
+    {
+      "verse": 15,
+      "heading": null,
+      "text": "And the Hivite, and the Arkite, and the Sinite,",
+      "footnotes": []
+    },
+    {
+      "verse": 16,
+      "heading": null,
+      "text": "And the Arvadite, and the Zemarite, and the Hamathite.",
+      "footnotes": []
+    },
+    {
+      "verse": 17,
+      "heading": null,
+      "text": "The sons of Shem; Elam, and Asshur, and Arphaxad, and Lud, and Aram, and Uz, and Hul, and Gether, and Meshech.",
+      "footnotes": [
+        "Meshech: or, Mash"
+      ]
+    },
+    {
+      "verse": 18,
+      "heading": null,
+      "text": "And Arphaxad begat Shelah, and Shelah begat Eber.",
+      "footnotes": []
+    },
+    {
+      "verse": 19,
+      "heading": null,
+      "text": "And unto Eber were born two sons: the name of the one was Peleg; because in his days the earth was divided: and his brother’s name was Joktan.",
+      "footnotes": [
+        "Peleg: that is, division"
+      ]
+    },
+    {
+      "verse": 20,
+      "heading": null,
+      "text": "And Joktan begat Almodad, and Sheleph, and Hazarmaveth, and Jerah,",
+      "footnotes": []
+    },
+    {
+      "verse": 21,
+      "heading": null,
+      "text": "Hadoram also, and Uzal, and Diklah,",
+      "footnotes": []
+    },
+    {
+      "verse": 22,
+      "heading": null,
+      "text": "And Ebal, and Abimael, and Sheba,",
+      "footnotes": []
+    },
+    {
+      "verse": 23,
+      "heading": null,
+      "text": "And Ophir, and Havilah, and Jobab. All these were the sons of Joktan.",
+      "footnotes": []
+    },
+    {
+      "verse": 24,
+      "heading": null,
+      "text": "Shem, Arphaxad, Shelah,",
+      "footnotes": []
+    },
+    {
+      "verse": 25,
+      "heading": null,
+      "text": "Eber, Peleg, Reu,",
+      "footnotes": []
+    },
+    {
+      "verse": 26,
+      "heading": null,
+      "text": "Serug, Nahor, Terah,",
+      "footnotes": []
+    },
+    {
+      "verse": 27,
+      "heading": null,
+      "text": "Abram; the same is Abraham.",
+      "footnotes": []
+    },
+    {
+      "verse": 28,
+      "heading": null,
+      "text": "The sons of Abraham; Isaac, and Ishmael.",
+      "footnotes": []
+    },
+    {
+      "verse": 29,
+      "heading": null,
+      "text": "These are their generations: The firstborn of Ishmael, Nebaioth; then Kedar, and Adbeel, and Mibsam,",
+      "footnotes": []
+    },
+    {
+      "verse": 30,
+      "heading": null,
+      "text": "Mishma, and Dumah, Massa, Hadad, and Tema,",
+      "footnotes": [
+        "Hadad: also called, Hadar"
+      ]
+    },
+    {
+      "verse": 31,
+      "heading": null,
+      "text": "Jetur, Naphish, and Kedemah. These are the sons of Ishmael.",
+      "footnotes": []
+    },
+    {
+      "verse": 32,
+      "heading": null,
+      "text": "Now the sons of Keturah, Abraham’s concubine: she bare Zimran, and Jokshan, and Medan, and Midian, and Ishbak, and Shuah. And the sons of Jokshan; Sheba, and Dedan.",
+      "footnotes": []
+    },
+    {
+      "verse": 33,
+      "heading": null,
+      "text": "And the sons of Midian; Ephah, and Epher, and Henoch, and Abida, and Eldaah. All these are the sons of Keturah.",
+      "footnotes": []
+    },
+    {
+      "verse": 34,
+      "heading": null,
+      "text": "And Abraham begat Isaac. The sons of Isaac; Esau and Israel.",
+      "footnotes": []
+    },
+    {
+      "verse": 35,
+      "heading": null,
+      "text": "The sons of Esau; Eliphaz, Reuel, and Jeush, and Jaalam, and Korah.",
+      "footnotes": []
+    },
+    {
+      "verse": 36,
+      "heading": null,
+      "text": "The sons of Eliphaz; Teman, and Omar, Zephi, and Gatam, Kenaz, and Timna, and Amalek.",
+      "footnotes": [
+        "Zephi: or, Zepho"
+      ]
+    },
+    {
+      "verse": 37,
+      "heading": null,
+      "text": "The sons of Reuel; Nahath, Zerah, Shammah, and Mizzah.",
+      "footnotes": []
+    },
+    {
+      "verse": 38,
+      "heading": null,
+      "text": "And the sons of Seir; Lotan, and Shobal, and Zibeon, and Anah, and Dishon, and Ezer, and Dishan.",
+      "footnotes": []
+    },
+    {
+      "verse": 39,
+      "heading": null,
+      "text": "And the sons of Lotan; Hori, and Homam: and Timna was Lotan’s sister.",
+      "footnotes": [
+        "Homam: or, Hemam"
+      ]
+    },
+    {
+      "verse": 40,
+      "heading": null,
+      "text": "The sons of Shobal; Alian, and Manahath, and Ebal, Shephi, and Onam. And the sons of Zibeon; Aiah, and Anah.",
+      "footnotes": [
+        "Alian: also called, Alvan",
+        "Shephi: also called, Shepho"
+      ]
+    },
+    {
+      "verse": 41,
+      "heading": null,
+      "text": "The sons of Anah; Dishon. And the sons of Dishon; Amram, and Eshban, and Ithran, and Cheran.",
+      "footnotes": [
+        "Amram: or, Hemdan"
+      ]
+    },
+    {
+      "verse": 42,
+      "heading": null,
+      "text": "The sons of Ezer; Bilhan, and Zavan, and Jakan. The sons of Dishan; Uz, and Aran.",
+      "footnotes": [
+        "Jakan: or, Akan"
+      ]
+    },
+    {
+      "verse": 43,
+      "heading": null,
+      "text": "Now these are the kings that reigned in the land of Edom before any king reigned over the children of Israel; Bela the son of Beor: and the name of his city was Dinhabah.",
+      "footnotes": []
+    },
+    {
+      "verse": 44,
+      "heading": null,
+      "text": "And when Bela was dead, Jobab the son of Zerah of Bozrah reigned in his stead.",
+      "footnotes": []
+    },
+    {
+      "verse": 45,
+      "heading": null,
+      "text": "And when Jobab was dead, Husham of the land of the Temanites reigned in his stead.",
+      "footnotes": []
+    },
+    {
+      "verse": 46,
+      "heading": null,
+      "text": "And when Husham was dead, Hadad the son of Bedad, which smote Midian in the field of Moab, reigned in his stead: and the name of his city was Avith.",
+      "footnotes": []
+    },
+    {
+      "verse": 47,
+      "heading": null,
+      "text": "And when Hadad was dead, Samlah of Masrekah reigned in his stead.",
+      "footnotes": []
+    },
+    {
+      "verse": 48,
+      "heading": null,
+      "text": "And when Samlah was dead, Shaul of Rehoboth by the river reigned in his stead.",
+      "footnotes": []
+    },
+    {
+      "verse": 49,
+      "heading": null,
+      "text": "And when Shaul was dead, Baal-hanan the son of Achbor reigned in his stead.",
+      "footnotes": []
+    },
+    {
+      "verse": 50,
+      "heading": null,
+      "text": "And when Baal-hanan was dead, Hadad reigned in his stead: and the name of his city was Pai; and his wife’s name was Mehetabel, the daughter of Matred, the daughter of Mezahab.",
+      "footnotes": [
+        "Hadad: or, Hadar",
+        "Pai: or, Pau"
+      ]
+    },
+    {
+      "verse": 51,
+      "heading": null,
+      "text": "Hadad died also. And the dukes of Edom were; duke Timnah, duke Aliah, duke Jetheth,",
+      "footnotes": []
+    },
+    {
+      "verse": 52,
+      "heading": null,
+      "text": "Duke Aholibamah, duke Elah, duke Pinon,",
+      "footnotes": []
+    },
+    {
+      "verse": 53,
+      "heading": null,
+      "text": "Duke Kenaz, duke Teman, duke Mibzar,",
+      "footnotes": []
+    },
+    {
+      "verse": 54,
+      "heading": null,
+      "text": "Duke Magdiel, duke Iram. These are the dukes of Edom.",
+      "footnotes": []
+    }
+  ]
+}

@@ -48,6 +48,17 @@ describe("useUrlState", () => {
   });
 
   describe("getUrlState & parsePanel", () => {
+    it.each(["EST.16", "JOL.4"])("round-trips KJV passage %s", (passage) => {
+      const panel = parsePanel(`kj.${passage}`);
+      expect(panel?.translationId).toBe("kjv");
+      expect(serializePanel(panel!)).toBe(`kj.${passage}`);
+    });
+
+    it("rejects chapters past the end of Esther and Joel", () => {
+      expect(parsePanel("kj.EST.17")).toBeNull();
+      expect(parsePanel("kj.JOL.5")).toBeNull();
+    });
+
     it("parses compact single and multi-passage URLs", () => {
       window.history.replaceState(
         null,

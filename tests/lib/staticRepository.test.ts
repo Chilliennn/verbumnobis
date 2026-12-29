@@ -11,10 +11,10 @@ describe("staticRepository", () => {
   });
 
   describe("getTranslations", () => {
-    it("returns all 6 translations", async () => {
+    it("returns all 7 translations", async () => {
       const translations = await bibleRepository.getTranslations();
-      expect(translations).toHaveLength(6);
-      expect(translations.map(t => t.id)).toEqual(["catholic_org", "sigao", "muling", "shinkyo", "vulgate", "original"]);
+      expect(translations).toHaveLength(7);
+      expect(translations.map(t => t.id)).toEqual(["catholic_org", "kjv", "sigao", "muling", "shinkyo", "vulgate", "original"]);
     });
 
     it("returns correct translation properties", async () => {

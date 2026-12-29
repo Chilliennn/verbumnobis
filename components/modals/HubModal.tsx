@@ -183,6 +183,16 @@ export function HubModal({ isOpen, onClose }: HubModalProps) {
 
               <div className="legal-item">
                 <div className="legal-item-title">
+                  <strong>King James Version with Deuterocanon (English)</strong>
+                  <span className="legal-badge badge-pd">Public Domain</span>
+                </div>
+                <p className="tab-desc" style={{ marginBottom: "4px", fontSize: "12.5px" }}>
+                  1769 text, courtesy of <a href="https://ebible.org/find/details.php?id=eng-kjv" rel="noopener noreferrer" target="_blank">eBible.org</a> and the CrossWire Bible Society. Public domain outside the United Kingdom, where printing rights are held under Crown letters patent. Some chapters and verses are renumbered to line up with the other translations.
+                </p>
+              </div>
+
+              <div className="legal-item">
+                <div className="legal-item-title">
                   <strong>New Jerusalem Bible (English)</strong>
                   <span className="legal-badge badge-cr">Copyrighted</span>
                 </div>

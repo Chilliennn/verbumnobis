@@ -1,0 +1,41 @@
+{
+  "translationId": "kjv",
+  "book": "PSA",
+  "chapter": 93,
+  "verses": [
+    {
+      "verse": 1,
+      "heading": null,
+      "text": "The LORD reigneth, he is clothed with majesty; the LORD is clothed with strength, wherewith he hath girded himself: the world also is stablished, that it cannot be moved.",
+      "footnotes": []
+    },
+    {
+      "verse": 2,
+      "heading": null,
+      "text": "Thy throne is established of old: thou art from everlasting.",
+      "footnotes": [
+        "of old: Heb. from then"
+      ]
+    },
+    {
+      "verse": 3,
+      "heading": null,
+      "text": "The floods have lifted up, O LORD, the floods have lifted up their voice; the floods lift up their waves.",
+      "footnotes": []
+    },
+    {
+      "verse": 4,
+      "heading": null,
+      "text": "The LORD on high is mightier than the noise of many waters, yea, than the mighty waves of the sea.",
+      "footnotes": []
+    },
+    {
+      "verse": 5,
+      "heading": null,
+      "text": "Thy testimonies are very sure: holiness becometh thine house, O LORD, for ever.",
+      "footnotes": [
+        "for ever: Heb. to length of days"
+      ]
+    }
+  ]
+}

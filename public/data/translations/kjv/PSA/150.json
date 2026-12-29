@@ -1,0 +1,49 @@
+{
+  "translationId": "kjv",
+  "book": "PSA",
+  "chapter": 150,
+  "verses": [
+    {
+      "verse": 1,
+      "heading": null,
+      "text": "Praise ye the LORD. Praise God in his sanctuary: praise him in the firmament of his power.",
+      "footnotes": [
+        "Praise ye…: Heb. Hallelujah"
+      ]
+    },
+    {
+      "verse": 2,
+      "heading": null,
+      "text": "Praise him for his mighty acts: praise him according to his excellent greatness.",
+      "footnotes": []
+    },
+    {
+      "verse": 3,
+      "heading": null,
+      "text": "Praise him with the sound of the trumpet: praise him with the psaltery and harp.",
+      "footnotes": [
+        "trumpet: or, cornet"
+      ]
+    },
+    {
+      "verse": 4,
+      "heading": null,
+      "text": "Praise him with the timbrel and dance: praise him with stringed instruments and organs.",
+      "footnotes": [
+        "dance: or, pipe"
+      ]
+    },
+    {
+      "verse": 5,
+      "heading": null,
+      "text": "Praise him upon the loud cymbals: praise him upon the high sounding cymbals.",
+      "footnotes": []
+    },
+    {
+      "verse": 6,
+      "heading": null,
+      "text": "Let every thing that hath breath praise the LORD. Praise ye the LORD.",
+      "footnotes": []
+    }
+  ]
+}

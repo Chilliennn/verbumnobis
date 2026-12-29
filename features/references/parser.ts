@@ -146,6 +146,9 @@ export function resolveTranslationId(token: string): string | undefined {
   if (["catholic", "catholic_org", "en", "eng", "english"].includes(lower)) {
     return "catholic_org";
   }
+  if (lower === "kjv") {
+    return "kjv";
+  }
   if (["shinkyo", "ja", "jap", "jpn", "japanese", "新共同訳"].includes(lower)) {
     return "shinkyo";
   }

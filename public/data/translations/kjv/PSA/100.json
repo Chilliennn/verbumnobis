@@ -1,0 +1,44 @@
+{
+  "translationId": "kjv",
+  "book": "PSA",
+  "chapter": 100,
+  "verses": [
+    {
+      "verse": 1,
+      "heading": "A Psalm of praise.",
+      "text": "Make a joyful noise unto the LORD, all ye lands.",
+      "footnotes": [
+        "praise: or, thanksgiving",
+        "all…: Heb. all the earth"
+      ]
+    },
+    {
+      "verse": 2,
+      "heading": null,
+      "text": "Serve the LORD with gladness: come before his presence with singing.",
+      "footnotes": []
+    },
+    {
+      "verse": 3,
+      "heading": null,
+      "text": "Know ye that the LORD he is God: it is he that hath made us, and not we ourselves; we are his people, and the sheep of his pasture.",
+      "footnotes": [
+        "and not…: or, and his we are"
+      ]
+    },
+    {
+      "verse": 4,
+      "heading": null,
+      "text": "Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name.",
+      "footnotes": []
+    },
+    {
+      "verse": 5,
+      "heading": null,
+      "text": "For the LORD is good; his mercy is everlasting; and his truth endureth to all generations.",
+      "footnotes": [
+        "to all…: Heb. to generation and generation"
+      ]
+    }
+  ]
+}

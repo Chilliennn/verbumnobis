@@ -1,0 +1,43 @@
+{
+  "translationId": "kjv",
+  "book": "PSA",
+  "chapter": 128,
+  "verses": [
+    {
+      "verse": 1,
+      "heading": "A Song of degrees.",
+      "text": "Blessed is every one that feareth the LORD; that walketh in his ways.",
+      "footnotes": []
+    },
+    {
+      "verse": 2,
+      "heading": null,
+      "text": "For thou shalt eat the labour of thine hands: happy shalt thou be, and it shall be well with thee.",
+      "footnotes": []
+    },
+    {
+      "verse": 3,
+      "heading": null,
+      "text": "Thy wife shall be as a fruitful vine by the sides of thine house: thy children like olive plants round about thy table.",
+      "footnotes": []
+    },
+    {
+      "verse": 4,
+      "heading": null,
+      "text": "Behold, that thus shall the man be blessed that feareth the LORD.",
+      "footnotes": []
+    },
+    {
+      "verse": 5,
+      "heading": null,
+      "text": "The LORD shall bless thee out of Zion: and thou shalt see the good of Jerusalem all the days of thy life.",
+      "footnotes": []
+    },
+    {
+      "verse": 6,
+      "heading": null,
+      "text": "Yea, thou shalt see thy children’s children, and peace upon Israel.",
+      "footnotes": []
+    }
+  ]
+}

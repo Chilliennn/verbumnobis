@@ -1,0 +1,55 @@
+{
+  "translationId": "kjv",
+  "book": "PSA",
+  "chapter": 142,
+  "verses": [
+    {
+      "verse": 1,
+      "heading": "Maschil of David; A Prayer when he was in the cave.",
+      "text": "I cried unto the LORD with my voice; with my voice unto the LORD did I make my supplication.",
+      "footnotes": [
+        "Maschil…: or, A Psalm of David, giving instruction"
+      ]
+    },
+    {
+      "verse": 2,
+      "heading": null,
+      "text": "I poured out my complaint before him; I shewed before him my trouble.",
+      "footnotes": []
+    },
+    {
+      "verse": 3,
+      "heading": null,
+      "text": "When my spirit was overwhelmed within me, then thou knewest my path. In the way wherein I walked have they privily laid a snare for me.",
+      "footnotes": []
+    },
+    {
+      "verse": 4,
+      "heading": null,
+      "text": "I looked on my right hand, and beheld, but there was no man that would know me: refuge failed me; no man cared for my soul.",
+      "footnotes": [
+        "I looked…: or, Look on the right hand, and see",
+        "failed…: Heb. perished from me",
+        "cared…: Heb. sought after"
+      ]
+    },
+    {
+      "verse": 5,
+      "heading": null,
+      "text": "I cried unto thee, O LORD: I said, Thou art my refuge and my portion in the land of the living.",
+      "footnotes": []
+    },
+    {
+      "verse": 6,
+      "heading": null,
+      "text": "Attend unto my cry; for I am brought very low: deliver me from my persecutors; for they are stronger than I.",
+      "footnotes": []
+    },
+    {
+      "verse": 7,
+      "heading": null,
+      "text": "Bring my soul out of prison, that I may praise thy name: the righteous shall compass me about; for thou shalt deal bountifully with me.",
+      "footnotes": []
+    }
+  ]
+}

@@ -19,7 +19,7 @@ export function ChapterReader({
   if (!chapter) {
     return (
       <div className="empty-chapter">
-        This chapter is not available in this translation yet.
+        This chapter is not available in this translation.
       </div>
     );
   }

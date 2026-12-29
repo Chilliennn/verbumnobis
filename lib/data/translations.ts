@@ -11,6 +11,16 @@ export const translations: Translation[] = [
     hasFootnotes: false
   },
   {
+    id: "kjv",
+    name: "King James Version (with Deuterocanon)",
+    language: "en",
+    languageName: "English",
+    direction: "ltr",
+    hasHeadings: true,
+    hasFootnotes: true,
+    copyright: "Public Domain (outside the UK)"
+  },
+  {
     id: "sigao",
     name: "思高圣经",
     language: "zh-Hans",
