@@ -1,0 +1,24 @@
+# VerbumNobis
+
+> A free Catholic Bible reader for reading and comparing the complete 73-book Catholic Bible.
+
+Canonical URL: https://verbumnobis.vercel.app/
+
+## Purpose
+
+VerbumNobis helps readers explore Catholic Scripture by book, chapter, and verse, and compare translations side by side.
+
+## Reading features
+
+- Read the complete 73-book Catholic canon, including the Deuterocanonical books.
+- Compare two translations side by side.
+- Search Scripture by reference or words.
+- Explore a verse of the day, Bible quizzes, and Catholic trivia.
+- Read in English, Chinese, Japanese, and Latin.
+
+## Supported translations
+
+- English: New Jerusalem Bible
+- Chinese: 思高圣经 and 牧灵圣经
+- Japanese: 新共同訳
+- Latin: Biblia Sacra Vulgata

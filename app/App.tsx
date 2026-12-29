@@ -19,6 +19,7 @@ import { useFontSize } from "../features/ui/useFontSize";
 import { useAvailability } from "../features/data/useAvailability";
 import { useLandingPage } from "../features/landing/useLandingPage";
 import { canon } from "../lib/data/canon";
+import { updatePageMetadata } from "../features/ui/useUrlState";
 
 export default function App() {
   const [dark, toggleTheme] = useTheme();
@@ -63,6 +64,10 @@ export default function App() {
   } = useSearch(reader, setReader, availability, books, translations);
 
   const { isLanding, setIsLanding, navigateHome } = useLandingPage();
+
+  useEffect(() => {
+    updatePageMetadata(reader, !isLanding);
+  }, [reader, isLanding]);
 
   function getAvailableBooks(translationId: string): Book[] {
     const availableCodes = availability[translationId];
@@ -245,10 +250,12 @@ export default function App() {
       )}
 
       {isLanding ? (
-        <LandingView
-          onReadScripture={handleReadScripture}
-          onSelectCitation={setCitationTarget}
-        />
+        <main className="landing-main">
+          <LandingView
+            onReadScripture={handleReadScripture}
+            onSelectCitation={setCitationTarget}
+          />
+        </main>
       ) : (
         <main className={`main-content ${reader.sync === "verse" ? "scroll-sync" : ""}`}>
           <ReaderToolbar

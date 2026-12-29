@@ -264,6 +264,8 @@ export function BiblePanel({
                 ) : (
                   <ChapterReader
                     chapter={chapters[index] ?? null}
+                    bookName={displayBookName}
+                    chapterNumber={passage.chapter}
                     showHeadings={showHeadings}
                     searchQuery={searchQuery}
                     onFootnote={setFootnote}

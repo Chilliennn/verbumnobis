@@ -1,6 +1,12 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { DEFAULT_READER_STATE } from "../../features/reader/readerStore";
-import { getUrlState, parsePanel, serializePanel, updateUrl } from "../../features/ui/useUrlState";
+import {
+  getUrlState,
+  parsePanel,
+  serializePanel,
+  updatePageMetadata,
+  updateUrl
+} from "../../features/ui/useUrlState";
 
 describe("useUrlState", () => {
   beforeEach(() => {
@@ -138,5 +144,35 @@ describe("useUrlState", () => {
       ).toBeNull();
     });
   });
-});
 
+  describe("updatePageMetadata", () => {
+    it("sets passage-specific metadata and restores landing metadata", () => {
+      const description = document.createElement("meta");
+      description.name = "description";
+      document.head.append(description);
+
+      updatePageMetadata({
+        ...DEFAULT_READER_STATE,
+        left: {
+          ...DEFAULT_READER_STATE.left,
+          bookCode: "JHN",
+          chapter: 3,
+          verseFilter: { start: 16, end: 18 }
+        }
+      }, true);
+
+      expect(document.title).toBe(
+        "John 3:16-18 | New Jerusalem Bible | VerbumNobis"
+      );
+      expect(description.content).toContain("Read John 3:16-18");
+
+      updatePageMetadata(DEFAULT_READER_STATE, false);
+
+      expect(document.title).toBe(
+        "VerbumNobis | Catholic Bible Reader & Parallel Scripture Study"
+      );
+      expect(description.content).toContain("complete 73-book Catholic Bible");
+      description.remove();
+    });
+  });
+});
