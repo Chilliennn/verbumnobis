@@ -205,6 +205,19 @@ The `deploy` script runs `npm run build` then pushes `dist/` to the `gh-pages` b
 
 **Live demo**: https://chilliennn.github.io/verbumnobis/
 
+### Vercel services
+
+`vercel.json` configures two Vercel services: the Vite app (`app`) handles the
+public site, and the Express lookup service (`lookup`) handles the browser-facing
+dictionary and example endpoints under `/__...`. The Python pipeline under
+`pipeline/` is an offline ETL tool, not an HTTP service, so it is not deployed as
+a Vercel service. There are no service bindings: the browser calls `lookup`
+through public rewrites.
+
+Vercel builds use `/` as the asset and API base path; non-Vercel builds retain
+the `/verbumnobis/` base path required by GitHub Pages. Use `vercel dev` to run
+the services together locally.
+
 ---
 
 ## 🤝 Contributing
