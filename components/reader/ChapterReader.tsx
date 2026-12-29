@@ -23,7 +23,6 @@ export function ChapterReader({
   if (!chapter) {
     return (
       <article className="chapter-reader">
-        <h1 className="chapter-reader-title">{bookName} {chapterNumber}</h1>
         <p className="empty-chapter">
           This chapter is not available in this translation yet.
         </p>
@@ -50,7 +49,6 @@ export function ChapterReader({
 
   return (
     <article className="chapter-reader">
-      <h1 className="chapter-reader-title">{bookName} {chapterNumber}</h1>
       {query && (
         <div className="search-result">
           <strong>{verses.length}</strong> matching verse
