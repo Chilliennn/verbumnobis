@@ -9,13 +9,6 @@ interface WidgetsSectionProps {
   onReadScripture?: () => void;
 }
 
-const SUPPORTED_TRANSLATIONS = [
-  { language: "English", name: "New Jerusalem Bible" },
-  { language: "Chinese · 中文", name: "思高圣经 · 牧灵圣经" },
-  { language: "Japanese · 日本語", name: "新共同訳" },
-  { language: "Latin · Latina", name: "Biblia Sacra Vulgata" },
-] as const;
-
 const FAQ_ITEMS = [
   {
     question: "Is VerbumNobis free to use?",
